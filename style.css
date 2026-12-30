@@ -27,6 +27,7 @@ svg [data-trace]{stroke-linecap:butt}.tail-thread{top:0;height:100%}
  .evidence figcaption{margin-top:12px}.evidence-zone{padding-top:20px}
  .vortex .evidence img{aspect-ratio:auto}.spectra .evidence img{aspect-ratio:auto}
  .vortex .evidence{display:none}
+ .vortex .evidence-zone{padding:0;min-height:1px}
  .project .field-bridge{height:55px}.slide-pair a{overflow:visible}.slide-pair img{width:100%;max-width:100%}
  .pptx .plot>svg.slide-trace{height:45px}.pan-hint{display:none}
 }

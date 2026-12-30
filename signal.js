@@ -58,6 +58,10 @@ function motion() {
         length += Math.hypot(point.x - previous.x, point.y - previous.y);
         previous = point;
       }
+      const scaleX = Math.hypot(matrix.a, matrix.b);
+      const scaleY = Math.hypot(matrix.c, matrix.d);
+      if (Math.abs(scaleX - scaleY) < .00001) length = total * scaleX;
+      else length += .25; // Cover subpixel sampling error at connector joins.
       lengths.set(path, length);
       path.style.strokeDasharray = length;
       path.style.strokeDashoffset = length;

@@ -18,6 +18,8 @@ function draw() {
     if (visible.has(path)) {
       const ink = front ? 0 : progress;
       path.style.strokeDashoffset = lengths.get(path) * (1 - ink);
+      // Sampling cuts the sharp corners of the noisy trace, so a finished path drops its dashes.
+      path.style.strokeDasharray = ink < 1 ? lengths.get(path) : 'none';
       path.style.opacity = ink ? 1 : 0;
     }
     if (progress < 1) front = true;

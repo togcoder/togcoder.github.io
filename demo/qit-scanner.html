@@ -65,6 +65,15 @@
 /* ════════════ QIT SCANNER V2 PRO — INDUSTRIAL ACOUSTIC QC & SPC DESIGN SYSTEM ════════════ */
 
 :root {
+    /* Shared instrument scale: use these tokens for the next screens too. */
+    --type-small: 12px;
+    --type-body: 14px;
+    --type-label: 16px;
+    --type-heading: 24px;
+    --type-reading: 32px;
+    --type-verdict: 52px;
+    --control-height: 36px;
+    --ink-on-brand: #ffffff;
     --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
 
@@ -92,7 +101,7 @@
 
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
-    --text-sub: #64748b;
+    --text-sub: #a2afc0;
 
     /* Semantic Accent & Interactive Tokens */
     --accent-primary: var(--brand-blue);
@@ -113,21 +122,24 @@
     --accent-purple: #a855f7;
 
     /* Status Colors */
-    --status-pass: #10b981;
+    --status-pass: #51d6a3;
     --status-pass-hover: #059669;
     --status-pass-bg: rgba(16, 185, 129, 0.14);
     --status-fail: #dc2626;
     --status-fail-hover: #b91c1c;
     --status-fail-bg: rgba(239, 68, 68, 0.14);
     --status-fail-ink: #f87171;
-    --status-warn: #f59e0b;
+    --status-warn: #f7c66d;
     --status-warn-bg: rgba(245, 158, 11, 0.14);
+    --verdict-pass-surface: #192f36;
+    --verdict-fail-surface: #28212e;
+    --verdict-warn-surface: #26282d;
 
     /* Geometry & Tactile Motion Tokens */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 22px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 8px;
     --btn-radius: 7px;
     --btn-radius-sm: 6px;
     --btn-radius-lg: 10px;
@@ -176,6 +188,9 @@ body.light-mode {
     --border-color-hover: rgba(0, 98, 172, 0.55);
 
     --text-main: #0f172a;
+    --verdict-pass-surface: #e1eeea;
+    --verdict-fail-surface: #f8e8e8;
+    --verdict-warn-surface: #f4efe8;
     --text-muted: #475569;
     --text-sub: #64748b;
 
@@ -245,12 +260,10 @@ body.density-spacious .data-table th {
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-base);
-    background-image:
-        radial-gradient(circle at 12% 0%, rgba(0, 98, 172, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(64, 137, 193, 0.06), transparent 36%);
+    font-size: var(--type-body);
     color: var(--text-main);
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: visible;
     min-height: 100vh;
     transition: background-color 0.2s ease, color 0.2s ease;
     -webkit-font-smoothing: antialiased;
@@ -267,242 +280,34 @@ body {
     padding: 0 var(--space-md) 36px;
 }
 
-/* Header */
-.app-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    display: flex;
-    flex-direction: column;
-    padding: 10px 0 8px;
-    background: var(--bg-surface);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-color);
-    gap: 8px;
-}
-
-.header-main-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.header-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex-shrink: 0;
-}
-
-.qit-logo-small {
-    width: 36px;
-    height: 36px;
-    cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.qit-logo-small:hover {
-    transform: scale(1.06);
-}
-
-.logo-svg {
-    width: 100%;
-    height: 100%;
-}
-
-.brand-text h1 {
-    font-size: 15px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    line-height: 1.1;
-    background: linear-gradient(135deg, var(--brand-blue-25) 0%, var(--brand-blue-75) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-body.light-theme .brand-text h1,
-[data-theme="light"] .brand-text h1 {
-    background: linear-gradient(135deg, #00447A 0%, var(--brand-blue) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.brand-sub {
-    font-size: 9px;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    font-family: var(--font-mono);
-}
-
-@media (max-width: 1280px) {
-    .brand-text .brand-sub {
-        display: none;
-    }
-    .header-main-bar {
-        flex-wrap: wrap;
-        row-gap: 8px;
-    }
-}
-
-/* Navigation Tabs Bar */
-.header-nav-bar {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.header-nav-bar::-webkit-scrollbar {
-    display: none;
-}
-
-.header-nav {
-    display: inline-flex;
-    align-items: center;
-    background: var(--bg-surface-elevated);
-    padding: 3px 5px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    gap: 3px;
-    max-width: 100%;
-}
-
-.nav-tab {
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-muted);
-    padding: 6px 13px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.015em;
-    border-radius: var(--btn-radius-sm);
-    cursor: pointer;
-    transition: var(--btn-transition);
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-    user-select: none;
-}
-
-.nav-tab:hover:not(.active) {
-    color: var(--text-main);
-    background: var(--surface3);
-}
-
-.nav-tab:active:not(:disabled) {
-    transform: translateY(1px);
-}
-
-.nav-tab:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--focus-ring);
-}
-
-.nav-tab.active {
-    background: var(--brand-blue);
-    color: #ffffff;
-    border-color: #004c87;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 2px 6px rgba(0, 98, 172, 0.35);
-}
-
-.nav-count-badge {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 1px 6px;
-    border-radius: 99px;
-    font-size: 10px;
-    font-family: var(--font-mono);
-    font-weight: 800;
-    background: rgba(4, 18, 27, 0.25);
-    color: inherit;
-}
-
-.nav-tab:not(.active) .nav-count-badge {
-    background: var(--accent-subtle-bg);
-    color: var(--accent-ink);
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex: none;
-    margin-left: auto;
-    flex-wrap: wrap;
-}
-
-.lang-select {
-    height: 34px;
-    padding: 0 8px;
-    border-radius: 9px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-surface-elevated);
-    color: var(--text-main);
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-/* Status Bar */
-.app-statusbar {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 7px 14px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-color);
-    border-top: none;
-    border-radius: 0 0 12px 12px;
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
-    flex-wrap: wrap;
-    row-gap: 4px;
-    margin-bottom: 4px;
-}
-
-.sb-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.sb-val {
-    color: var(--text-main);
-    font-weight: 700;
-}
-
-.sb-right {
-    margin-left: auto;
-}
-
-.sb-dot-pulse {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #10b981;
-    animation: qitPulse 1.8s infinite;
-}
-
-@keyframes qitPulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.3; transform: scale(0.85); }
-}
+/* Shell: a quiet, two-line instrument toolbar. */
+.app-header { position: relative; z-index: 40; padding: var(--space-sm) 0 0; border-bottom: 1px solid var(--border-color); background: var(--bg-base); }
+.header-main-bar, .header-brand, .header-actions { display:flex; align-items:center; gap:var(--space-sm); }
+.header-main-bar { justify-content:space-between; }
+.header-brand { min-width:0; }
+.qit-logo-small { width:var(--control-height); height:var(--control-height); padding:0; background:none; border:0; cursor:pointer; flex-shrink:0; }
+.logo-svg { width:100%; height:100%; }
+.brand-text h1 { font-size:var(--type-heading); font-weight:700; letter-spacing:-.03em; white-space:nowrap; }
+.brand-version { font-size:var(--type-small); font-weight:500; color:var(--text-muted); letter-spacing:0; }
+.header-actions { margin-left:auto; }
+.header-nav { display:flex; gap:var(--space-xs); margin-top:var(--space-xs); }
+.nav-tab { display:flex; gap:var(--space-xs); align-items:center; justify-content:center; min-height:var(--control-height); padding:var(--space-xs) var(--space-md); border:0; border-bottom:3px solid transparent; background:none; color:var(--text-muted); font:600 var(--type-body) var(--font-sans); cursor:pointer; }
+.nav-tab:hover { color:var(--text-main); background:var(--surface3); }
+.nav-tab.active { color:var(--accent-ink); border-color:var(--accent-ink); }
+.nav-count-badge { display:none; font-size:var(--type-small); color:inherit; }
+.lang-select { min-height:var(--control-height); max-width:110px; padding:0 var(--space-xs); border:1px solid var(--ctrl-border); border-radius:var(--radius-sm); background:var(--ctrl-surface); color:var(--text-main); font:600 var(--type-small) var(--font-sans); }
+summary { cursor:pointer; min-height:var(--control-height); padding:var(--space-xs) 0; color:var(--accent-ink); font-size:var(--type-body); font-weight:600; }
+summary:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--accent-ink); outline-offset:3px; }
+.header-tools summary { display:flex; justify-content:center; align-items:center; width:var(--control-height); border:1px solid var(--ctrl-border); border-radius:var(--radius-sm); background:var(--ctrl-surface); }
+.header-tools summary::-webkit-details-marker { display:none; }
+.header-tools-panel { position:absolute; z-index:2; right:0; top:56px; width:min(540px,100%); max-height:calc(100vh - 64px); overflow:auto; padding:var(--space-md); border:1px solid var(--border-color-strong); border-radius:var(--radius-md); background:var(--bg-surface-elevated); box-shadow:var(--shadow-md); }
+.header-workflow-group { display:flex; flex-wrap:wrap; gap:var(--space-sm); margin:var(--space-sm) 0; }
+.app-statusbar { display:grid; gap:var(--space-sm); padding-top:var(--space-md); border-top:1px solid var(--border-color); color:var(--text-muted); font-size:var(--type-body); }
+.sb-item { display:flex; gap:var(--space-xs); flex-wrap:wrap; overflow-wrap:anywhere; }
+.sb-val { color:var(--text-main); }
+.ui-icon { width:24px; height:24px; flex-shrink:0; }
+.audio-off-mark { display:none; }
+[aria-pressed="true"] .audio-off-mark { display:initial; }
 
 /* ════════════ TACTILE BUTTON & INTERACTIVE CONTROL SYSTEM ════════════ */
 /* A. BASE TACTILE BUTTON (.btn) */
@@ -825,90 +630,27 @@ body.light-theme .btn-outline:hover:not(:disabled),
     box-shadow: var(--shadow-sm);
 }
 
-/* Setup Screen */
-.setup-screen {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-lg) 0;
-    min-height: calc(100vh - 150px);
-}
-
-.setup-card {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
-    width: 100%;
-    max-width: 760px;
-    box-shadow: var(--shadow-lg);
-    text-align: center;
-}
-
-.setup-header h2 {
-    font-size: 19px;
-    font-weight: 900;
-    margin-bottom: 6px;
-    letter-spacing: 0.02em;
-}
-
-.setup-header p {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-bottom: 20px;
-}
-
-.drop-zone {
-    border: 2px dashed rgba(64, 137, 193, 0.4);
-    border-radius: var(--radius-md);
-    padding: 32px 24px;
-    background: rgba(0, 98, 172, 0.03);
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.drop-zone:hover, .drop-zone-active, .drop-zone.drag-over {
-    border-color: var(--brand-blue);
-    background: rgba(0, 98, 172, 0.08);
-    box-shadow: 0 0 32px rgba(0, 98, 172, 0.18), inset 0 0 20px rgba(0, 98, 172, 0.06);
-    transform: translateY(-1px);
-}
-
-.drop-zone-active .drop-zone-icon,
-.drop-zone.drag-over .drop-zone-icon {
-    transform: scale(1.12) translateY(-2px);
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.drop-zone-icon {
-    font-size: 42px;
-    margin-bottom: 8px;
-    transition: transform 0.2s ease;
-}
-
-.drop-zone-text {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: var(--text-main);
-}
-
-.drop-zone-sub {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 4px;
-}
-
-.file-input-hidden {
-    display: none;
-}
-
-.file-list-preview {
-    margin: 14px 0;
-    max-height: 170px;
-    overflow-y: auto;
-}
+/* Set-up: one primary action, with alternatives progressively disclosed. */
+.setup-screen { display:flex; justify-content:center; padding:var(--space-xl) 0; }
+.setup-card { width:100%; max-width:760px; padding:var(--space-xl); background:var(--bg-surface); border:1px solid var(--border-color); border-radius:var(--radius-lg); }
+.setup-kicker { color:var(--accent-ink); font-size:var(--type-small); font-weight:700; }
+.setup-header h2 { font-size:var(--type-reading); line-height:1.2; margin:var(--space-sm) 0; letter-spacing:-.02em; }
+.setup-header p { font-size:var(--type-label); color:var(--text-muted); max-width:58ch; margin-bottom:var(--space-lg); }
+.drop-zone { text-align:center; padding:var(--space-lg); border:1px dashed var(--accent-ink); border-radius:var(--radius-md); background:var(--accent-subtle-bg); }
+.drop-zone-active { border-style:solid; background:var(--accent-subtle-bg-hover); }
+.drop-zone-icon { color:var(--accent-ink); margin-bottom:var(--space-sm); }
+.drop-zone-icon .ui-icon { width:36px; height:36px; }
+.drop-zone h3 { font-size:var(--type-label); font-weight:600; }
+.drop-zone-sub { color:var(--text-muted); margin:var(--space-xs) 0 var(--space-md); }
+.privacy-note { font-size:var(--type-body); color:var(--text-muted); margin-top:var(--space-md); }
+.file-input-hidden { display:none; }
+.file-list-preview { margin:var(--space-sm) 0; max-height:170px; overflow:auto; }
+.setup-footer:has(button:disabled) { display:none; }
+.setup-options { border-bottom:1px solid var(--border-color); margin:var(--space-md) 0; padding-bottom:var(--space-sm); }
+.setup-options .btn { margin-bottom:var(--space-sm); }
+.summary-filter { display:flex; align-items:center; gap:var(--space-sm); margin:var(--space-sm) 0; }
+.summary-filter input { width:20px; height:20px; flex-shrink:0; }
+.setup-demo { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-xs); color:var(--text-muted); }
 
 /* Tab Panes */
 .tab-pane {
@@ -935,286 +677,34 @@ body.light-theme .btn-outline:hover:not(:disabled),
     display: none !important;
 }
 
-/* ════════════ TAB 1: LIVE SCAN & MATCH WORKSPACE ════════════ */
-.scan-stage {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.scan-top-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr);
-    gap: 16px;
-    align-items: stretch;
-}
-
-.scan-bottom-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    gap: 16px;
-    align-items: start;
-}
-
-@media (max-width: 1080px) {
-    .scan-top-grid,
-    .scan-bottom-grid,
-    .audit-io-grid {
-        grid-template-columns: 1fr !important;
-    }
-}
-
-/* ════════════ UNIFIED ALL-IN-ONE SCAN CONSOLE  ════════════ */
-.scan-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.scan-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(0, 98, 172, 0.1);
-    border: 1px solid rgba(0, 98, 172, 0.28);
-    padding: 3px 10px;
-    border-radius: 99px;
-}
-
-.scan-live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 8px #10b981;
-    animation: qitPulse 2s infinite ease-in-out;
-}
-
-.scan-pill-filters {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.pill-select {
-    height: 28px;
-    padding: 0 10px;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-surface-elevated);
-    color: var(--text-main);
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: var(--btn-transition);
-    outline: none;
-}
-
-.pill-select:hover {
-    border-color: var(--brand-blue-75);
-    background: var(--surface3);
-}
-
-.pill-select:focus {
-    border-color: var(--brand-blue);
-    box-shadow: 0 0 0 2px var(--brand-blue-ring);
-}
-
-/* All-In-One Unified Scan Bar */
-.unified-scan-bar {
-    position: relative;
-    display: flex;
-    align-items: center;
-    background: var(--bg-surface-elevated);
-    border: 1.5px solid var(--border-color);
-    border-radius: 12px;
-    padding: 4px 6px 4px 14px;
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-
-.unified-scan-bar:focus-within {
-    border-color: var(--brand-blue);
-    box-shadow:
-        0 0 0 3px var(--brand-blue-ring),
-        0 4px 20px rgba(0, 98, 172, 0.25);
-}
-
-.usb-lead-icon {
-    font-size: 18px;
-    color: var(--brand-blue-75);
-    margin-right: 10px;
-    user-select: none;
-}
-
-.usb-input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text-main);
-    font-family: var(--font-mono);
-    font-size: clamp(16px, 1.4vw, 21px);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    padding: 10px 0;
-}
-
-.usb-btn-clear {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(148, 163, 184, 0.16);
-    color: var(--text-muted);
-    font-size: 12px;
-    cursor: pointer;
-    margin-right: 8px;
-    transition: all 0.15s ease;
-}
-
-.usb-btn-clear:hover {
-    background: rgba(239, 68, 68, 0.2);
-    color: #f87171;
-}
-
-.usb-btn-submit {
-    height: 38px;
-    padding: 0 16px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    border-radius: 8px;
-    white-space: nowrap;
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        0 2px 0 #003e6d;
-}
-
-.usb-kbd {
-    display: inline-block;
-    padding: 1px 5px;
-    font-size: 10px;
-    font-family: var(--font-mono);
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.25);
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    margin-left: 2px;
-}
-
-/* Quick Test Segmented Toolbar */
-.scan-action-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-color);
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.sat-lead {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-}
-
-.segmented-control-group {
-    display: inline-flex;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--bg-surface-elevated);
-}
-
-.seg-btn {
-    border: none;
-    border-right: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-main);
-    padding: 5px 11px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: var(--btn-transition);
-}
-
-.seg-btn:last-child {
-    border-right: none;
-}
-
-.seg-btn:hover {
-    background: var(--surface3);
-}
-
-.seg-btn-pass:hover {
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
-}
-
-.seg-btn-fail:hover {
-    background: rgba(239, 68, 68, 0.12);
-    color: #f87171;
-}
-
-.seg-btn-suffix:hover {
-    background: rgba(0, 98, 172, 0.12);
-    color: var(--brand-blue-75);
-}
-
-/* Header Action Groups */
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: none;
-    margin-left: auto;
-    flex-wrap: wrap;
-}
-
-.header-util-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 6px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-}
-
-.header-workflow-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-}
-
-
-.scan-label {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: var(--accent-cyan);
-}
+/* Operator surface. The engineering drawer owns secondary information. */
+.scan-stage, .scan-top-grid { display:flex; flex-direction:column; gap:var(--space-md); min-width:0; }
+.scan-input-card { padding:0; background:none; border:0; box-shadow:none; }
+.scan-card-header { margin-bottom:var(--space-xs); }
+.scan-label { font-size:var(--type-body); color:var(--text-muted); font-weight:600; }
+.unified-scan-bar { display:flex; align-items:center; gap:var(--space-sm); padding:var(--space-xs) var(--space-sm); border:1px solid var(--ctrl-border-strong); border-radius:var(--radius-md); background:var(--bg-surface-elevated); }
+.unified-scan-bar:focus-within { border-color:var(--accent-ink); outline:2px solid var(--focus-ring); }
+.unified-scan-bar > .ui-icon { color:var(--accent-ink); }
+.usb-input { flex:1; width:0; min-width:0; border:0; background:none; color:var(--text-main); font:600 var(--type-heading) var(--font-mono); outline:none; min-height:40px; }
+.usb-input::placeholder { color:var(--text-muted); opacity:1; font-family:var(--font-sans); font-weight:400; }
+.usb-input:focus-visible { outline:none; }
+.usb-btn-clear { flex-shrink:0; width:var(--control-height); height:var(--control-height); align-items:center; justify-content:center; border:0; border-radius:var(--radius-sm); background:var(--surface3); color:var(--text-main); cursor:pointer; }
+.usb-btn-submit { min-height:40px; }
+.usb-kbd { font-size:var(--type-small); }
+.scan-action-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm); color:var(--text-muted); font-size:var(--type-body); }
+[hidden] { display:none !important; }
+.segmented-control-group { display:flex; gap:var(--space-xs); flex-wrap:wrap; }
+.seg-btn { min-height:var(--control-height); padding:var(--space-xs) var(--space-sm); border:1px solid var(--ctrl-border); border-radius:var(--radius-sm); background:var(--ctrl-surface); color:var(--text-main); font:600 var(--type-body) var(--font-sans); cursor:pointer; }
+.seg-btn:hover { background:var(--ctrl-surface-hover); }
+.scan-engineering { border-top:1px solid var(--border-color); padding-top:var(--space-xs); }
+.engineering-content { display:flex; flex-direction:column; gap:var(--space-md); padding-top:var(--space-md); min-width:0; }
+.engineering-content :is(input:not([type=checkbox]),select) { min-height:var(--control-height); }
+.scan-pill-filters { display:flex; flex-wrap:wrap; gap:var(--space-sm); }
+.pill-select { max-width:100%; min-height:var(--control-height); padding:var(--space-xs) var(--space-sm); font:inherit; color:var(--text-main); background:var(--ctrl-surface); border:1px solid var(--ctrl-border); border-radius:var(--radius-sm); }
+.match-meta { display:flex; flex-wrap:wrap; gap:var(--space-sm); color:var(--text-muted); overflow-wrap:anywhere; }
+.scan-bottom-grid { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:var(--space-md); }
+.scan-bottom-grid > *, .engineering-content > * { min-width:0; }
+.no-log-note { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-sm); font-size:var(--type-body); color:var(--text-muted); }
 
 .input-glow-wrapper {
     position: relative;
@@ -1249,193 +739,61 @@ body.light-theme .btn-outline:hover:not(:disabled),
     pointer-events: none;
 }
 
-/* Verdict Band (Giant Industrial Verdict Card) */
-@keyframes qitSweep {
-    from { transform: translateX(-120%); }
-    to { transform: translateX(320%); }
-}
-
-.verdict-idle-sweep {
-    position: relative;
-    height: 3px;
-    border-radius: 3px;
-    background: rgba(148, 163, 184, 0.14);
-    overflow: hidden;
-    margin-bottom: 10px;
-}
-
-.verdict-idle-bar {
-    position: absolute;
-    inset: 0;
-    width: 28%;
-    background: linear-gradient(90deg, transparent, var(--brand-blue-50), transparent);
-    animation: qitSweep 2.1s linear infinite;
-}
-
-.verdict-pass .verdict-idle-sweep,
-.verdict-fail .verdict-idle-sweep,
-.verdict-notfound .verdict-idle-sweep {
-    display: none !important;
-}
-
-.verdict-band {
-    border-radius: var(--radius-lg);
-    padding: 20px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-height: 195px;
-    justify-content: center;
-    transition: all 0.25s ease;
-    box-shadow: var(--shadow-sm);
-    position: relative;
-}
-
-.verdict-idle {
-    background: #131c31;
-    border: 2px dashed #334155;
-    color: #94a3b8;
-    transition: all 0.2s ease;
-}
-
-.verdict-pass {
-    background: #0d2821;
-    border: 2px solid #34d399;
-    color: #ecfdf5;
-    transition: all 0.2s ease;
-    box-shadow: 0 0 35px -12px rgba(52, 211, 153, 0.45);
-    animation: verdictPassPulse 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.verdict-fail {
-    background: #31151b;
-    border: 2px solid #f87171;
-    color: #fef2f2;
-    transition: all 0.2s ease;
-    box-shadow: 0 0 35px -12px rgba(248, 113, 113, 0.45);
-    animation: verdictFailShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-}
-
-.verdict-warn,
-.verdict-dup,
-.verdict-notfound {
-    background: #2e210b;
-    border: 2px solid #fbbf24;
-    color: #fffbeb;
-    transition: all 0.2s ease;
-    box-shadow: 0 0 35px -12px rgba(251, 191, 36, 0.45);
-    animation: verdictWarnPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes verdictPassPulse {
-    0% { transform: scale(0.985); }
-    50% { transform: scale(1.008); box-shadow: 0 0 45px rgba(52, 211, 153, 0.4); }
-    100% { transform: scale(1); }
-}
-
-@keyframes verdictFailShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(3px); }
-}
-
-@keyframes verdictWarnPop {
-    0% { transform: scale(0.98); }
-    60% { transform: scale(1.01); }
-    100% { transform: scale(1); }
-}
-
-.vb-row {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.vb-mark {
-    width: 68px;
-    height: 68px;
-    min-width: 68px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 34px;
-    font-weight: 900;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.vb-mark-pop {
-    animation: vbMarkPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes vbMarkPopIn {
-    0% { transform: scale(0.35); opacity: 0; }
-    70% { transform: scale(1.15); opacity: 1; }
-    100% { transform: scale(1); }
-}
-
-.verdict-idle .vb-mark { display: none; }
-.verdict-pass .vb-mark { border: 3px solid #34d399; color: #34d399; background: rgba(52, 211, 153, 0.15); }
-.verdict-fail .vb-mark { border: 3px solid #f87171; color: #f87171; background: rgba(248, 113, 113, 0.15); }
-.verdict-warn .vb-mark,
-.verdict-dup .vb-mark,
-.verdict-notfound .vb-mark { border: 3px solid #fbbf24; color: #fbbf24; background: rgba(251, 191, 36, 0.15); }
-
-.vb-title {
-    font-size: clamp(22px, 2.2vw, 34px);
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-}
-
-.verdict-idle .vb-title { font-size: 24px; color: #94a3b8; }
-.verdict-pass .vb-title { color: #ecfdf5; }
-.verdict-fail .vb-title { color: #fef2f2; }
-.verdict-warn .vb-title,
-.verdict-dup .vb-title,
-.verdict-notfound .vb-title { color: #fffbeb; }
-
-.verdict-pass .vm-lbl { color: #6ee7b7; }
-.verdict-fail .vm-lbl { color: #fca5a5; }
-.verdict-warn .vm-lbl,
-.verdict-dup .vm-lbl,
-.verdict-notfound .vm-lbl { color: #fcd34d; }
-
-@keyframes scanReceivePulse {
-    0% { transform: scale(0.995); }
-    50% { transform: scale(1.005); }
-    100% { transform: scale(1); }
-}
-
-.scan-pulse {
-    animation: scanReceivePulse 0.35s ease-out;
-}
-
-.vb-sub {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 6px;
-}
-
-.verdict-meta-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-size: 11.5px;
-}
-
-.vm-lbl {
-    color: var(--text-muted);
-    font-size: 10.5px;
-    font-weight: 700;
-}
-
-.vm-mono {
-    font-family: var(--font-mono);
-    color: var(--text-main);
-}
+/* Verdict: distinct symbol and word, never colour alone. */
+.verdict-band { --verdict-ink:var(--accent-ink); --verdict-tint:var(--bg-surface); display:flex; flex-direction:column; justify-content:center; min-height:280px; padding:var(--space-md) var(--space-lg); border:1px solid var(--border-color-strong); border-left:6px solid var(--verdict-ink); border-radius:var(--radius-md); background:var(--verdict-tint); gap:var(--space-md); }
+.verdict-pass { --verdict-ink:var(--status-pass); --verdict-tint:var(--verdict-pass-surface); }
+.verdict-fail { --verdict-ink:var(--status-fail-ink); --verdict-tint:var(--verdict-fail-surface); }
+.verdict-notfound, .verdict-duplicate { --verdict-ink:var(--status-warn); --verdict-tint:var(--verdict-warn-surface); }
+.vb-row { display:flex; align-items:center; gap:var(--space-lg); }
+.vb-mark { width:76px; height:76px; min-width:76px; color:var(--verdict-ink); }
+.vb-mark svg { width:100%; height:100%; }
+.vb-title { color:var(--verdict-ink); font-size:var(--type-verdict); line-height:1.1; font-weight:750; letter-spacing:-.025em; overflow-wrap:anywhere; }
+.verdict-idle .vb-title { font-size:var(--type-reading); }
+.vb-sub { font-size:var(--type-label); color:var(--text-muted); margin-top:var(--space-sm); }
+.verdict-serial { display:flex; align-items:baseline; gap:var(--space-sm); flex-wrap:wrap; }
+.verdict-serial > span { font-size:var(--type-body); }
+.verdict-serial strong { font:700 var(--type-reading) var(--font-mono); color:var(--text-main); overflow-wrap:anywhere; }
+.verdict-context { font-size:var(--type-body); margin-top:var(--space-xs); overflow-wrap:anywhere; }
+.duplicate-result { font-size:var(--type-label); margin-top:var(--space-sm); }
+.duplicate-result strong { font-size:var(--type-heading); }
+.result-pass { color:var(--status-pass); }
+.result-fail { color:var(--status-fail-ink); }
+.db-path { flex-wrap:wrap; overflow-wrap:anywhere; }
+.failure-summary { border-top:1px solid var(--border-color-strong); padding-top:var(--space-md); }
+.failure-summary h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-xs) var(--space-md); color:var(--text-main); font-size:var(--type-heading); line-height:1.2; font-weight:650; margin-bottom:var(--space-sm); }
+.failure-heading-label { font-size:var(--type-body); font-weight:400; color:var(--text-muted); }
+.failure-measure { display:grid; grid-template-columns:1.1fr .85fr .85fr 1.6fr; align-items:end; gap:var(--space-md); padding:var(--space-xs) 0; }
+.failure-measure > div { display:flex; flex-direction:column; gap:var(--space-xs); font-size:var(--type-label); color:var(--text-muted); }
+.failure-measure strong { font:650 var(--type-heading) var(--font-mono); color:var(--text-main); }
+.failure-measure .failure-value { font-size:var(--type-reading); color:var(--verdict-ink); }
+.failure-measure + .failure-measure { margin-top:var(--space-xs); border-top:1px solid var(--border-color); }
+.failure-measure .failure-scale { gap:0; font-size:var(--type-body); line-height:1.25; }
+.failure-scale-caption { display:flex; justify-content:space-between; gap:var(--space-sm); }
+.failure-scale-caption > :last-child { color:var(--status-fail-ink); text-align:right; }
+.failure-scale-labels { position:relative; height:1.25em; font-family:var(--font-mono); color:var(--text-main); margin-top:var(--space-xs); }
+.failure-scale-labels > span { position:absolute; white-space:nowrap; }
+.scale-label-limit { transform:translateX(-50%); }
+.scale-label-open-high { transform:translateX(-100%); }
+.failure-scale-track { position:relative; height:24px; border-bottom:2px solid var(--text-muted); }
+.failure-scale-zone { position:absolute; top:9px; height:14px; background:var(--accent-subtle-border); border-block:1px solid var(--accent-ink); }
+.failure-scale-limit { position:absolute; top:7px; height:20px; border-left:2px solid var(--accent-ink); }
+.failure-scale-marker { position:absolute; top:-2px; transform:translateX(-50%); color:var(--status-fail-ink); font-size:var(--type-label); line-height:1; }
+.failure-scale-break { position:absolute; bottom:-6px; transform:translateX(-50%); background:var(--verdict-tint); color:var(--text-main); font-weight:700; }
+.failure-scale-open { position:absolute; top:8px; color:var(--accent-ink); line-height:1; }
+.scale-open-low { left:0; } .scale-open-high { right:0; }
+.scan-recap { padding:var(--space-sm) 0; border-bottom:1px solid var(--border-color); }
+.scan-session-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm) var(--space-lg); font-size:var(--type-body); color:var(--text-muted); }
+.scan-recap h3 { font:600 var(--type-body) var(--font-sans); color:var(--text-muted); margin:0; }
+.scan-session-line strong { color:var(--text-main); font:650 var(--type-label) var(--font-mono); }
+.scan-recent-line { display:flex; gap:var(--space-md); align-items:baseline; margin-top:var(--space-sm); }
+.scan-recent-line > h3 { flex-shrink:0; }
+#scan-recent-items { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-sm); }
+.scan-recent-item { display:flex; align-content:start; flex-wrap:wrap; align-items:baseline; justify-content:flex-start; text-align:left; column-gap:var(--space-sm); background:none; color:var(--text-main); border:0; border-left:1px solid var(--border-color-strong); border-radius:0; padding:var(--space-xs) var(--space-sm); min-height:var(--control-height); font:var(--type-body) var(--font-sans); cursor:pointer; }
+.scan-recent-item:hover { background:var(--surface3); }
+.scan-recent-item strong { font:600 var(--type-body) var(--font-mono); overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:var(--text-muted); text-underline-offset:3px; }
+.scan-recent-item span { overflow-wrap:anywhere; }
+.recent-fail, .recent-failed-test { color:var(--status-fail-ink); }
+.scan-recent-empty { margin:0; grid-column:1/-1; color:var(--text-muted); font-size:var(--type-body); }
 
 /* ════════════ 6-CARD PARAMETRIC SNAPSHOT BAND ════════════ */
 .snapshot-grid {
@@ -1553,9 +911,6 @@ body.light-theme .btn-outline:hover:not(:disabled),
 
 .row-just-scanned {
     animation: rowInsertSlide 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-    border: 2px solid #090d16;
-    box-shadow: 0 0 8px currentColor;
 }
 
 .marker-pass { background: #10b981; color: #10b981; }
@@ -2995,6 +2350,123 @@ body.light-theme .qit-acoustic-ripple {
 
 
 
+/* Shared legibility floor; inline legacy sizes in deferred screens remain compatible. */
+.btn { min-height:var(--control-height); font-size:var(--type-body); white-space:normal; padding:var(--space-xs) var(--space-md); }
+.btn-sm { font-size:var(--type-small); }
+.btn-primary { background:var(--brand-blue); color:var(--ink-on-brand); box-shadow:none; border-color:var(--brand-blue); }
+.btn-primary:hover:not(:disabled) { background:var(--brand-blue-hover); box-shadow:none; }
+.btn-icon { min-width:var(--control-height); min-height:var(--control-height); }
+.app-header *, .setup-screen *, #pane-scan * { min-width:0; }
+:is(.app-header,.setup-screen,#pane-scan) :is([style*="font-size:9"],[style*="font-size:10"],[style*="font-size:11"]) { font-size:var(--type-body) !important; }
+#pane-scan .data-table, #pane-scan .data-table th, #pane-scan .meta-chip, #pane-scan .badge-pill, #pane-scan .kpi-label, .snapshot-name, .snapshot-spec, .snapshot-status-tag, .snapshot-val small { font-size:var(--type-small); }
+#pane-scan .snapshot-name { white-space:normal; text-transform:none; letter-spacing:0; }
+#pane-scan small { font-size:var(--type-small); }
+#pane-scan .snapshot-status-tag { flex-shrink:0; }
+#pane-scan .snapshot-card { border-radius:var(--radius-md); box-shadow:none; }
+#pane-scan .card { border-radius:var(--radius-md); box-shadow:none; }
+#pane-scan .data-table { font-size:var(--type-body); }
+#pane-scan .tag-pass, #pane-scan .badge-pass { color:var(--status-pass); }
+#pane-scan .tag-fail, #pane-scan .badge-fail { color:var(--status-fail-ink); }
+#pane-scan .tag-warn, #pane-scan .badge-warn, .meta-chip-warn { color:var(--status-warn); }
+body.light-theme { --status-pass:#08734f; --status-warn:#835200; }
+@media(max-width:1080px) { .scan-bottom-grid { grid-template-columns:minmax(0,1fr); } }
+@media(min-width:700px) {
+    .verdict-fail .vb-main { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm) var(--space-xl); }
+    .verdict-fail .vb-sub { margin-top:0; }
+}
+@media(min-width:700px) and (max-width:1080px) { .failure-measure { grid-template-columns:1fr .9fr .9fr 1.4fr; gap:var(--space-sm); } }
+@media(max-width:699px) {
+    :root { --control-height:44px; --type-verdict:36px; --type-reading:26px; --space-xl:20px; }
+    .app-container { padding:0 var(--space-sm) var(--space-lg); }
+    .brand-text h1 { font-size:20px; }
+    .brand-version { display:none; }
+    .header-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; }
+    .nav-tab { font-size:var(--type-small); padding:var(--space-xs) 2px; flex-wrap:wrap; gap:2px; line-height:1.3; }
+    .nav-count-badge { font-size:var(--type-small); }
+    .lang-select { max-width:80px; }
+    .setup-screen { padding:var(--space-lg) 0; }
+    .setup-card { padding:var(--space-md); }
+    .setup-header h2 { font-size:var(--type-reading); }
+    .drop-zone { padding:var(--space-md); }
+    .setup-demo { align-items:flex-start; }
+    .usb-input { font-size:var(--type-label); min-height:44px; }
+    .usb-btn-submit { padding:var(--space-xs) var(--space-sm); }
+    .usb-kbd, .unified-scan-bar > .ui-icon { display:none; }
+    .verdict-band { padding:var(--space-md); min-height:260px; gap:var(--space-md); }
+    .vb-row { gap:var(--space-sm); align-items:flex-start; }
+    .vb-mark { width:44px; min-width:44px; height:44px; }
+    .verdict-serial strong { font-size:var(--type-heading); }
+    .vb-sub { margin-top:var(--space-sm); }
+    .failure-summary h3 { font-size:20px; }
+    .failure-measure { grid-template-columns:1.2fr 1fr; gap:var(--space-sm); }
+    .failure-measure > div { font-size:var(--type-body); }
+    .failure-measure .failure-delta { grid-column:1/-1; flex-direction:row; align-items:baseline; }
+    .failure-delta strong { font-size:var(--type-label); }
+    .failure-measure .failure-scale { grid-column:1/-1; }
+    .scan-recent-line { display:block; }
+    #scan-recent-items { grid-template-columns:minmax(0,1fr); margin-top:var(--space-xs); }
+    .header-tools-panel .btn { width:100%; }
+    .engineering-content .scan-pill-filters > select { width:100%; }
+    .engineering-content .snapshot-grid { grid-template-columns:minmax(0,1fr); }
+}
+/* ════════════ SHARED PARTS: every screen is built from these ════════════ */
+/* Buttons: one flat family. Primary once per screen, the rest quiet. */
+.btn { min-height:var(--control-height); font-size:var(--type-body); font-weight:600; letter-spacing:0; text-transform:none; box-shadow:none; }
+.btn-sm { min-height:32px; font-size:13px; }
+.btn-primary { background:var(--brand-blue); border-color:var(--brand-blue); box-shadow:none; }
+.btn .ui-icon, .btn-icon .ui-icon { width:18px; height:18px; }
+/* Head of a screen or block: what it is on the left, what can be done on the right. */
+.q-head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm) var(--space-md); margin-bottom:var(--space-md); }
+.q-head h2, .q-head h3 { margin:0; font-size:20px; font-weight:700; letter-spacing:0; text-transform:none; color:var(--text-main); }
+.q-head h3 { font-size:var(--type-label); }
+.q-head p { margin:0; flex-basis:100%; color:var(--text-muted); font-size:var(--type-body); }
+.q-head > .q-actions { margin-left:auto; }
+.q-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); }
+/* Blocks are told apart by space and one line, not by boxes in boxes. */
+.q-block { padding:var(--space-lg) 0; border-top:1px solid var(--border-color); }
+.q-block:first-child { border-top:0; padding-top:var(--space-md); }
+/* Numbers of a screen in one line. The one that matters gets .is-main; .is-fail only when it is bad. */
+.q-facts { display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--space-sm) var(--space-xl); margin:0; }
+.q-facts > div { display:flex; align-items:baseline; gap:var(--space-xs); }
+.q-facts dt { order:2; color:var(--text-muted); font-size:var(--type-body); }
+.q-facts dd { margin:0; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+.q-facts .is-main dd { font-size:var(--type-reading); }
+.q-facts .is-fail dd { color:var(--status-fail-ink); }
+/* Tables scroll inside their own frame; head and first column stay. Numbers: class num. */
+.q-scroll { overflow:auto; max-height:var(--q-scroll-height, 62vh); border-block:1px solid var(--border-color); }
+.q-table { width:100%; border-collapse:separate; border-spacing:0; font-size:var(--type-body); }
+.q-table th { position:sticky; top:0; z-index:2; background:var(--bg-base); color:var(--text-muted); font-size:13px; font-weight:600; text-align:left; white-space:nowrap; padding:var(--space-sm); border-bottom:1px solid var(--border-color-strong); }
+.q-table td { padding:var(--space-sm); border-bottom:1px solid var(--border-color); vertical-align:middle; }
+.q-table th:first-child, .q-table td:first-child { position:sticky; left:0; background:var(--bg-base); }
+.q-table th:first-child { z-index:3; }
+.q-table .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.q-table tbody tr:hover > td { background:var(--bg-surface-elevated); }
+.q-table tbody tr[aria-selected="true"] > td { background:var(--accent-subtle-bg); }
+.q-id { font-family:var(--font-mono); font-weight:600; }
+/* Result of a unit: pass is quiet, fail is loud, shape and word as well as colour. */
+.q-state { display:inline-flex; align-items:center; gap:6px; font-weight:600; white-space:nowrap; }
+.q-state::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor; }
+.q-state.pass { color:var(--text-muted); font-weight:400; }
+.q-state.pass::before { background:var(--status-pass); }
+.q-state.fail { color:var(--status-fail-ink); }
+.q-state.fail::before { border-radius:1px; }
+.q-state.open { color:var(--text-muted); font-weight:400; }
+.q-state.open::before { background:none; border:1.5px solid currentColor; }
+/* One choice out of a few. */
+.q-seg { display:inline-flex; flex-wrap:wrap; border:1px solid var(--ctrl-border); border-radius:var(--radius-md); }
+.q-seg button { min-height:calc(var(--control-height) - 2px); padding:0 var(--space-sm); border:0; background:none; color:var(--text-muted); font:600 var(--type-body)/1.2 var(--font-sans); cursor:pointer; border-radius:calc(var(--radius-md) - 1px); }
+.q-seg button[aria-pressed="true"], .q-seg button[aria-selected="true"] { background:var(--brand-blue); color:var(--ink-on-brand); }
+.q-seg button:focus-visible, .q-table tr:focus-visible, .q-table button:focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px; }
+.q-field { min-height:var(--control-height); padding:0 var(--space-sm); border:1px solid var(--ctrl-border); border-radius:var(--radius-md); background:var(--ctrl-surface); color:var(--ctrl-text); font:400 var(--type-body)/1.3 var(--font-sans); }
+/* Nothing to show: say what to do next. */
+.q-empty { padding:var(--space-xl) 0; color:var(--text-muted); font-size:var(--type-body); max-width:60ch; }
+@media(max-width:700px) {
+    .btn, .btn-sm, .q-seg button, .q-field { min-height:40px; }
+    .q-head > .q-actions { margin-left:0; }
+    .q-scroll { max-height:none; }
+}
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+
 
 </style>
 </head>
@@ -3061,7 +2533,7 @@ body.light-theme .qit-acoustic-ripple {
         <header class="app-header">
             <div class="header-main-bar">
                 <div class="header-brand">
-                    <div class="qit-logo-small" id="mini-logo-trigger" title="Nhấp xem thống kê Lifetime Robot" data-i18n-title="Nhấp xem thống kê Lifetime Robot">
+                    <button type="button" class="qit-logo-small" id="mini-logo-trigger" title="Nhấp xem thống kê Lifetime Robot" data-i18n-title="Nhấp xem thống kê Lifetime Robot" data-i18n-aria="Nhấp xem thống kê Lifetime Robot">
                         <svg class="logo-svg" viewBox="50 50 200 200">
                             <line x1="175" y1="175" x2="230" y2="230" stroke="url(#qGrad)" stroke-width="26" stroke-linecap="round"/>
                             <circle cx="140" cy="140" r="65" fill="none" stroke="url(#qGrad)" stroke-width="18"/>
@@ -3079,64 +2551,29 @@ body.light-theme .qit-acoustic-ripple {
                                 <circle cx="181" cy="115" r="5" fill="#0b0f19" stroke="#4089C1" stroke-width="3"/>
                             </g>
                         </svg>
-                    </div>
+                    </button>
                     <div class="brand-text">
-                        <h1>QIT SCANNER V2 PRO</h1>
-                        <span class="brand-sub" data-i18n="HỆ THỐNG KIỂM TRA MÃ VẠCH TỰ ĐỘNG">KLIPPEL ACOUSTIC QC · SPC &amp; MULTI-GROUP AUDIT</span>
+                        <h1>QIT Scanner <span class="brand-version">v2 Pro</span></h1>
                     </div>
                 </div>
 
-                <!-- Main Navigation (5 Core Workspaces) -->
-                <nav class="header-nav">
-                    <button class="nav-tab active" id="tab-btn-scan" onclick="switchTab('scan')">
-                        <span data-i18n="QUÉT SẢN XUẤT">⚡ QUÉT SẢN XUẤT</span>
-                    </button>
-                    <button class="nav-tab" id="tab-btn-audit" onclick="switchTab('audit')">
-                        <span data-i18n="KIỂM TRA DANH SÁCH">🎯 KIỂM TRA DANH SÁCH</span>
-                        <span id="nav-badge-audit" class="nav-count-badge"></span>
-                    </button>
-                    <button class="nav-tab" id="tab-btn-analysis" onclick="switchTab('analysis')">
-                        <span data-i18n="PHÂN TÍCH CHẤT LƯỢNG">📊 PHÂN TÍCH CHẤT LƯỢNG</span>
-                    </button>
-                    <button class="nav-tab" id="tab-btn-parametric" onclick="switchTab('parametric')">
-                        <span data-i18n="THÔNG SỐ ĐO & Cpk">📈 THÔNG SỐ &amp; Cpk</span>
-                    </button>
-                    <button class="nav-tab" id="tab-btn-files" onclick="switchTab('files')">
-                        <span data-i18n="QUẢN LÝ TỆP & TRẠM ĐO">📁 TỆP &amp; TRẠM ĐO</span>
-                        <span id="nav-badge-files" class="nav-count-badge"></span>
-                    </button>
-                </nav>
 
-                <div class="header-actions">
-                    <!-- Nhóm 1: Tiện ích hệ thống (System Utilities) -->
-                    <div class="header-util-group">
-                        <select id="lang-select" class="lang-select" onchange="QIT.i18n.setLang(this.value)" title="Ngôn ngữ hiển thị" data-i18n-title="Ngôn ngữ hiển thị">
-                            <option value="vi">🇻🇳 VN</option>
-                            <option value="en">🇬🇧 EN</option>
-                            <option value="ja">🇯🇵 JP</option>
-                            <option value="zh">🇨🇳 CN</option>
-                        </select>
-                        <button class="btn-icon" id="audio-toggle-btn" onclick="toggleAudioMute()" title="Bật/Tắt âm thanh thông báo" data-i18n-title="Bật/Tắt âm thanh thông báo">🔊</button>
+
+<div class="header-actions"><select id="lang-select" class="lang-select" onchange="QIT.i18n.setLang(this.value)" title="Ngôn ngữ hiển thị" data-i18n-title="Ngôn ngữ hiển thị">
+                            <option value="vi">VI</option>
+                            <option value="en">EN</option>
+                            <option value="ja">日本語</option>
+                            <option value="zh">中文</option>
+                        </select><details class="header-tools"><summary data-i18n-title="shell.tools" data-i18n-aria="shell.tools"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></summary><div class="header-tools-panel"><button class="btn-icon" id="audio-toggle-btn" onclick="toggleAudioMute()" title="Bật/Tắt âm thanh thông báo" data-i18n-title="Bật/Tắt âm thanh thông báo" data-i18n-aria="Bật/Tắt âm thanh thông báo"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15 8q5 4 0 8M18 4q9 8 0 16"/><path class="audio-off-mark" d="m3 3 18 18"/></svg></button>
                         <button class="btn-icon" id="theme-toggle-btn" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng/Tối" data-i18n-title="Chuyển đổi giao diện Sáng/Tối">
-                            <span id="sun-icon">☀️</span>
-                            <span id="moon-icon" class="hidden">🌙</span>
+                            <span id="sun-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></span>
+                            <span id="moon-icon" class="hidden"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15A9 9 0 0 1 9 3a9 9 0 1 0 12 12z"/></svg></span>
                         </button>
-                        <button class="btn-icon" onclick="openSettingsModal()" title="Cài đặt hệ thống (ESC)" data-i18n-title="Cài đặt hệ thống (ESC)">⚙️</button>
-                    </div>
-
-                    <!-- Nhóm 2: Tác vụ vận hành (Operations & Workflows) -->
-                    <div class="header-workflow-group">
-                        <button class="btn btn-ghost btn-sm" onclick="loadBuiltInDemoKlippelLogs()" title="Nạp bộ dữ liệu mẫu 3 trạm đo Klippel QC &amp; 3 Group đối soát" data-i18n-title="Nạp bộ dữ liệu mẫu 3 trạm đo Klippel QC & 3 Group đối soát"><span data-i18n="🧪 DỮ LIỆU MẪU">🧪 Mẫu Demo</span></button>
-                        <button class="btn btn-secondary btn-sm" onclick="exportFullExcelReport()" data-i18n="XUẤT BÁO CÁO EXCEL">📥 Xuất Excel</button>
-                        <button class="btn btn-outline btn-sm" onclick="resetApp()" title="Nạp lại từ đầu" data-i18n="NẠP TỆP MỚI">🔄 Nạp Tệp</button>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <!-- ── REAL-TIME INDUSTRIAL TELEMETRY STATUS BAR ── -->
-        <div class="app-statusbar">
-            <div class="sb-item"><span class="sb-dot-pulse"></span>ONLINE · 3-TIER O(1)</div>
+                        <button class="btn-icon" onclick="openSettingsModal()" title="Cài đặt hệ thống (ESC)" data-i18n-title="Cài đặt hệ thống (ESC)" data-i18n-aria="Cài đặt hệ thống (ESC)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="header-workflow-group">
+                        <button class="btn btn-ghost btn-sm" onclick="loadBuiltInDemoKlippelLogs()" title="Nạp bộ dữ liệu mẫu 3 trạm đo Klippel QC &amp; 3 Group đối soát" data-i18n-title="Nạp bộ dữ liệu mẫu 3 trạm đo Klippel QC & 3 Group đối soát"><span data-i18n="setup.demo">🧪 Mẫu Demo</span></button>
+                        <button class="btn btn-secondary btn-sm" onclick="exportFullExcelReport()" data-i18n="shell.export">📥 Xuất Excel</button>
+                        <button class="btn btn-outline btn-sm" onclick="resetApp()" title="Nạp lại từ đầu" data-i18n="shell.load">🔄 Nạp Tệp</button></div>        <div class="app-statusbar">
+            
             <div class="sb-item"><span data-i18n="TRẠM ĐO:">TRẠM ĐO:</span> <span class="sb-val" id="sb-stations" data-i18n="Chưa nạp tệp">Chưa nạp tệp</span></div>
             <div class="sb-item"><span data-i18n="BẢN GHI:">BẢN GHI:</span> <span class="sb-val" id="sb-records">0 mẫu</span></div>
             <div class="sb-item">FPY / FINAL: <span class="sb-val" id="sb-fpy" style="color:var(--status-pass);">—</span></div>
@@ -3144,62 +2581,61 @@ body.light-theme .qit-acoustic-ripple {
             <div class="sb-item"><span data-i18n="CHU KỲ GAP:">CHU KỲ GAP:</span> <span class="sb-val" id="sb-cycle">30 phút</span></div>
             <div class="sb-item"><span data-i18n="SPC:">SPC:</span> <span class="sb-val" id="sb-limits" data-i18n="Sẵn sàng">Sẵn sàng</span></div>
             <div class="sb-item sb-right"><span data-i18n="GIỜ HỆ THỐNG">GIỜ HỆ THỐNG</span> <span class="sb-val" id="sb-clock">00:00:00</span></div>
-        </div>
+        </div></div></details></div>
+            </div>
+                <!-- Main Navigation (5 Core Workspaces) -->
+                <nav class="header-nav">
+                    <button class="nav-tab active" id="tab-btn-scan" onclick="switchTab('scan')">
+                        <span data-i18n="nav.scan"></span>
+                    </button>
+                    <button class="nav-tab" id="tab-btn-audit" onclick="switchTab('audit')">
+                        <span data-i18n="nav.audit"></span>
+                        <span id="nav-badge-audit" class="nav-count-badge"></span>
+                    </button>
+                    <button class="nav-tab" id="tab-btn-analysis" onclick="switchTab('analysis')">
+                        <span data-i18n="nav.analysis"></span>
+                    </button>
+                    <button class="nav-tab" id="tab-btn-parametric" onclick="switchTab('parametric')">
+                        <span data-i18n="nav.cpk"></span>
+                    </button>
+                    <button class="nav-tab" id="tab-btn-files" onclick="switchTab('files')">
+                        <span data-i18n="nav.files"></span>
+                        <span id="nav-badge-files" class="nav-count-badge"></span>
+                    </button>
+                </nav>
+        </header>
+
+        <!-- ── REAL-TIME INDUSTRIAL TELEMETRY STATUS BAR ── -->
+
 
         <!-- ── MÀN HÌNH NẠP TỆP BAN ĐẦU (SETUP SCREEN) ── -->
+
         <section id="setup-screen" class="setup-screen">
-            <div class="setup-card">
-                <div class="setup-header">
-                    <h2 data-i18n="TRUNG TÂM NẠP DỮ LIỆU NHẬT KÝ KIỂM ÂM KLIPPEL QC">TRUNG TÂM NẠP DỮ LIỆU NHẬT KÝ KIỂM ÂM KLIPPEL QC</h2>
-                    <p data-i18n="Hỗ trợ kéo thả nhiều tệp (.log, .txt, .csv), quét siêu tốc thư mục chứa file Summary, hoặc trải nghiệm ngay với bộ dữ liệu mẫu đa trạm.">Hỗ trợ kéo thả nhiều tệp (.log, .txt, .csv), quét siêu tốc thư mục chứa file Summary, hoặc trải nghiệm ngay với bộ dữ liệu mẫu đa trạm.</p>
-                </div>
-
-                <div id="drop-zone" class="drop-zone">
-                    <div class="drop-zone-icon">📁</div>
-                    <div class="drop-zone-text" data-i18n="KÉO & THẢ CÁC TỆP LOG VÀO ĐÂY">KÉO &amp; THẢ CÁC TỆP LOG HOẶC THƯ MỤC VÀO ĐÂY</div>
-                    <div class="drop-zone-sub" data-i18n="hoặc chọn chế độ khởi động nhanh bên dưới:">hoặc chọn phương thức nạp dữ liệu bên dưới:</div>
-
-                    <!-- Bố cục 2 nhánh tác vụ rõ ràng: Sản Xuất vs Mẫu Thử -->
-                    <div style="display:flex; flex-direction:column; gap:12px; align-items:center; margin-top:20px;">
-                        <!-- Nhánh 1: Tác vụ nạp sản xuất chính -->
-                        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-                            <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); startFastDirectoryScan()" style="padding:10px 22px; font-weight:800; font-size:13px;">
-                                <span data-i18n="📁 Quét Nhanh Thư Mục Summary">📁 Nạp Từ Thư Mục Summary</span>
-                            </button>
-                            <button type="button" class="btn btn-outline" onclick="event.stopPropagation(); document.getElementById('file-input').click()" style="padding:10px 20px; font-size:13px; font-weight:700;">
-                                <span data-i18n="📄 Chọn Tệp Log (.log, .txt, .csv)">📄 Chọn Tệp Log Rời</span>
-                            </button>
-                        </div>
-
-                        <!-- Nhánh 2: Tiện ích trải nghiệm nhanh -->
-                        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-                            <button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); loadBuiltInDemoKlippelLogs()" style="color:#34d399; font-weight:700;">
-                                <span data-i18n="🧪 Nạp Bộ Dữ Liệu Mẫu (3 Trạm · 3 Group)">🧪 Dữ Liệu Mẫu (3 Trạm · Cpk)</span>
-                            </button>
-                            <button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); switchTab('audit')" style="color:var(--brand-blue-50); font-weight:700;">
-                                <span data-i18n="🎯 Vào Kiểm Tra Danh Sách Đa Group">🎯 Đối Soát Đa Group</span>
-                            </button>
-                            <button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); switchTab('scan')" style="color:var(--text-muted);">
-                                <span data-i18n="⚡ Vào thẳng Quét Sản Xuất">⚡ Quét Sản Xuất</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div style="margin-top:16px; display:inline-flex; align-items:center; gap:8px; background:rgba(0,0,0,0.2); padding:6px 14px; border-radius:20px; font-size:11.5px; color:var(--text-muted);" onclick="event.stopPropagation()">
-                        <input type="checkbox" id="chk-filter-summary" checked onchange="CFG.AUTO_FILTER_SUMMARY_ONLY = this.checked">
-                        <label for="chk-filter-summary" style="cursor:pointer; font-weight:600;"><span data-i18n="Tự động lọc chỉ nạp tệp chứa chữ Summary trong thư mục con (Bỏ qua file .kdbx & file sóng .wav)">Tự động lọc chỉ nạp tệp chứa chữ "Summary" trong thư mục con (Bỏ qua file .kdbx &amp; file sóng .wav)</span></label>
-                    </div>
-
-                    <input type="file" id="file-input" multiple accept=".txt,.csv,.log" class="file-input-hidden">
-                    <input type="file" id="folder-input" webkitdirectory directory multiple class="file-input-hidden">
-                </div>
-
-                <div id="file-list-preview" class="file-list-preview"></div>
-
-                <div class="setup-footer">
-                    <button id="btn-process" class="btn btn-primary btn-lg btn-block" disabled onclick="processFiles()" data-i18n="TIẾN HÀNH XỬ LÝ DỮ LIỆU">TIẾN HÀNH XỬ LÝ DỮ LIỆU</button>
-                </div>
+          <div class="setup-card">
+            <div class="setup-header">
+              <span class="setup-kicker" data-i18n="setup.step"></span>
+              <h2 data-i18n="setup.title"></h2>
+              <p data-i18n="setup.intro"></p>
             </div>
+            <div id="drop-zone" class="drop-zone">
+              <div class="drop-zone-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h6l2 2h10v13H3z"/><path d="M3 10h18"/></svg></div>
+              <h3 data-i18n="setup.drop"></h3>
+              <p class="drop-zone-sub">Klippel Summary · .log / .txt / .csv</p>
+              <button class="btn btn-primary btn-lg" onclick="document.getElementById('file-input').click()" data-i18n="setup.choose"></button>
+              <p class="privacy-note" data-i18n="setup.privacy"></p>
+              <input type="file" id="file-input" multiple accept=".txt,.csv,.log" class="file-input-hidden">
+              <input type="file" id="folder-input" webkitdirectory directory multiple class="file-input-hidden">
+            </div>
+            <div id="file-list-preview" class="file-list-preview"></div>
+            <div class="setup-footer"><button id="btn-process" class="btn btn-primary btn-lg btn-block" disabled onclick="processFiles()" data-i18n="setup.process"></button></div>
+            <details class="setup-options"><summary data-i18n="setup.options"></summary>
+              <button class="btn btn-secondary" onclick="startFastDirectoryScan()" data-i18n="setup.folder"></button>
+              <label class="summary-filter"><input type="checkbox" id="chk-filter-summary" checked onchange="CFG.AUTO_FILTER_SUMMARY_ONLY = this.checked"><span data-i18n="setup.summaryOnly"></span></label>
+              <button class="btn btn-ghost" onclick="switchTab('audit')" data-i18n="nav.audit"></button>
+              <button class="btn btn-ghost" onclick="switchTab('scan')" data-i18n="setup.skip"></button>
+            </details>
+            <div class="setup-demo"><span data-i18n="setup.noFiles"></span> <button class="btn btn-ghost" onclick="loadBuiltInDemoKlippelLogs()" data-i18n="setup.demo"></button></div>
+          </div>
         </section>
 
         <!-- ── MÀN HÌNH CHÍNH (MAIN APP SCREEN) ── -->
@@ -3209,55 +2645,58 @@ body.light-theme .qit-acoustic-ripple {
             <section id="pane-scan" class="tab-pane active">
                 <div class="scan-stage">
 
-                    <!-- BANNER KHI CHƯA NẠP LOG -->
-                    <div id="scan-no-log-banner" class="card" style="padding:11px 16px; background:rgba(0,98,172,0.12); border:1px solid rgba(0,98,172,0.35); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                        <div style="font-size:12px; color:var(--text-main); display:flex; align-items:center; gap:8px;">
-                            <span style="font-size:16px;">💡</span>
-                            <span data-i18n="Chưa nạp tệp nhật ký Klippel: Bạn có thể nạp ngay Bộ Dữ Liệu Mẫu (3 Trạm · 160 mẫu) để kiểm thử tính năng Quét, Thông số dung sai và Hồ sơ DUT, hoặc chuyển sang tab [🎯 KIỂM TRA DANH SÁCH]."><strong>Chưa nạp tệp nhật ký Klippel:</strong> Bạn có thể nạp ngay <strong>Bộ Dữ Liệu Mẫu (3 Trạm · 160 mẫu)</strong> để kiểm thử tính năng Quét, Thông số dung sai và Hồ sơ DUT, hoặc chuyển sang tab <strong>[🎯 KIỂM TRA DANH SÁCH]</strong>.</span>
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <button class="btn btn-sm btn-primary" onclick="loadBuiltInDemoKlippelLogs()" data-i18n="🧪 Nạp Dữ Liệu Mẫu Klippel">🧪 Nạp Dữ Liệu Mẫu Klippel</button>
-                            <button class="btn btn-sm btn-outline" onclick="document.getElementById('file-input').click()" data-i18n="📄 Chọn Tệp Log">📄 Chọn Tệp Log</button>
-                            <button class="btn btn-sm btn-secondary" onclick="switchTab('audit')" data-i18n="🎯 Sang Kiểm Tra Danh Sách">🎯 Sang Kiểm Tra Danh Sách</button>
-                        </div>
-                    </div>
-
                     <!-- HÀNG 1: Ô QUÉT MÃ VẠCH & THẺ PHÁN ĐỊNH CÔNG NGHIỆP -->
                     <div class="scan-top-grid">
                         <div class="card scan-input-card">
                             <!-- Thanh tiêu đề trên cùng với trạng thái & 2 bộ lọc pill gọn gàng -->
                             <div class="scan-card-header">
-                                <div class="scan-status-pill">
-                                    <span class="scan-live-dot"></span>
-                                    <span class="scan-label" data-i18n="MÁY QUÉT MÃ VẠCH SẴN SÀNG">LIVE SCANNER CONSOLE</span>
-                                </div>
-                                <div class="scan-pill-filters">
-                                    <select id="scan-station-filter" class="pill-select" onchange="setLiveScanStationFilter(this.value)" title="Giới hạn tra cứu theo trạm đo" data-i18n-title="Giới hạn tra cứu theo trạm đo">
-                                        <option value="ALL" data-i18n="🏭 Tất cả trạm đo">🏭 Tất cả trạm</option>
-                                    </select>
-                                    <select class="pill-select" onchange="setLiveScanMatchMode(this.value)" title="Chế độ thuật toán so khớp" data-i18n-title="Chế độ thuật toán so khớp">
-                                        <option value="flex" data-i18n="🎯 Khớp 3-Tầng Linh Hoạt">🎯 3-Tầng O(1)</option>
-                                        <option value="exact" data-i18n="🔒 Khớp Chính Xác 100%">🔒 Chính xác</option>
-                                    </select>
-                                </div>
+                                <label for="scanner-input" class="scan-label" data-i18n="scan.ready"></label>
+
                             </div>
 
                             <!-- Thanh nhập mã hợp nhất (All-in-one Input Bar): Input + Clear + Submit -->
                             <div class="unified-scan-bar">
-                                <span class="usb-lead-icon" aria-hidden="true">⚡</span>
-                                <input type="text" id="scanner-input" class="usb-input" placeholder="QUÉT HOẶC NHẬP SERIAL DUT..." data-i18n-placeholder="QUÉT HOẶC NHẬP SERIAL DUT..." autocomplete="off" autofocus oninput="toggleScanClearBtn(this.value)">
-                                <button type="button" id="btn-scan-clear" class="usb-btn-clear" onclick="clearScanInput()" title="Xoá ô (ESC)" style="display:none;" aria-label="Xóa ô nhập">✕</button>
+                                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M8 4v16M12 4v16M15 4v16M20 4v16"/></svg>
+                                <input type="text" id="scanner-input" class="usb-input" placeholder="QUÉT HOẶC NHẬP SERIAL DUT..." data-i18n-placeholder="scan.placeholder" data-i18n-aria="scan.ready" autocomplete="off" autofocus oninput="toggleScanClearBtn(this.value)">
+                                <button type="button" id="btn-scan-clear" class="usb-btn-clear" onclick="clearScanInput()" title="Xoá ô (ESC)" style="display:none;" data-i18n-aria="scan.clear">✕</button>
                                 <button type="button" class="btn btn-primary usb-btn-submit" onclick="onScanManualSubmit()" title="Gửi mã đối soát (Enter)" data-i18n-title="Gửi mã đối soát (Enter)">
-                                    <span data-i18n="ĐỐI SOÁT">ĐỐI SOÁT</span>
+                                    <span data-i18n="scan.submit"></span>
                                     <kbd class="usb-kbd">↵</kbd>
                                 </button>
                             </div>
 
+
+                        </div>
+
+                        <!-- THẺ KẾT LUẬN CÔNG NGHIỆP (VERDICT BAND) -->
+                        <div class="verdict-band verdict-idle" id="verdict-band" role="status" aria-live="polite" aria-atomic="true">
+                            <div class="vb-row">
+                                <div class="vb-mark" id="verdict-mark" style="display:none;"></div>
+                                <div class="vb-main" style="min-width:0; flex:1;">
+                                    <div class="vb-title" id="verdict-title" data-i18n="scan.waiting">CHỜ QUÉT…</div>
+                                    <div class="vb-sub" id="verdict-sub" data-i18n="scan.instructions">Thẻ phán định, Model/Serial tách rời và trạng thái từng Task sẽ hiển thị ngay khi nhận mã từ súng barcode.</div>
+                                </div>
+                            </div>
+                            <div id="verdict-details"></div>
+                        </div>
+                    </div>
+
+                    <section class="scan-recap" aria-labelledby="scan-session-heading">
+                        <div class="scan-session-line">
+                            <h3 id="scan-session-heading" data-i18n="scan.session"></h3>
+                            <span><strong id="scan-session-total">0</strong> <span data-i18n="scan.scanned"></span></span>
+                            <span><strong id="scan-session-pass">0</strong> <span data-i18n="scan.passed"></span></span>
+                            <span><strong id="scan-session-fail">0</strong> <span data-i18n="scan.failed"></span></span>
+                            <span id="scan-session-other"></span>
+                        </div>
+                        <div class="scan-recent-line"><h3 data-i18n="scan.recent"></h3><div id="scan-recent-items"></div></div>
+                    </section>
+
                             <!-- Dải công cụ quét mẫu nhanh (Segmented Test Bar) -->
-                            <div class="scan-action-toolbar">
+                            <div id="demo-scan-tools" class="scan-action-toolbar" hidden>
                                 <div class="sat-lead">
-                                    <span class="sat-icon">🧪</span>
-                                    <span data-i18n="Mẫu thử nhanh:">Mẫu thử nhanh:</span>
+                                    
+                                    <span data-i18n="scan.demoMode">Mẫu thử nhanh:</span>
                                 </div>
                                 <div class="segmented-control-group">
                                     <button type="button" class="seg-btn seg-btn-pass" onclick="triggerQuickSampleScan('PASS')" data-i18n="✓ PASS">
@@ -3266,30 +2705,21 @@ body.light-theme .qit-acoustic-ripple {
                                     <button type="button" class="seg-btn seg-btn-fail" onclick="triggerQuickSampleScan('FAIL')" data-i18n="✕ FAIL">
                                         <span>✕</span> FAIL
                                     </button>
-                                    <button type="button" class="seg-btn seg-btn-suffix" onclick="triggerQuickSampleScan('PURE_SERIAL')" data-i18n="🏷️ Serial Trần (T2)">
+                                    <button type="button" class="seg-btn seg-btn-suffix" onclick="triggerQuickSampleScan('PURE_SERIAL')" data-i18n="scan.serialDemo">
                                         <span>🏷️</span> Tầng 2
                                     </button>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- THẺ KẾT LUẬN CÔNG NGHIỆP (VERDICT BAND) -->
-                        <div class="verdict-band verdict-idle" id="verdict-band">
-                            <div class="verdict-idle-sweep" id="verdict-idle-sweep">
-                                <div class="verdict-idle-bar"></div>
-                            </div>
-                            <div class="vb-row">
-                                <div class="vb-mark" id="verdict-mark" style="display:none;"></div>
-                                <div class="vb-main" style="min-width:0; flex:1;">
-                                    <div class="vb-title" id="verdict-title" data-i18n="CHỜ QUÉT…">CHỜ QUÉT…</div>
-                                    <div class="vb-sub" id="verdict-sub" data-i18n="Thẻ phán định, Model/Serial tách rời và trạng thái từng Task sẽ hiển thị ngay khi nhận mã từ súng barcode.">Thẻ phán định, Model/Serial tách rời và trạng thái từng Task sẽ hiển thị ngay khi nhận mã từ súng barcode.</div>
-                                </div>
-                            </div>
-                            <div id="verdict-details"></div>
-                        </div>
-                    </div>
-
-                    <!-- HÀNG 2: DẢI 6 THẺ THÔNG SỐ VẬT LÝ VỚI THANH DUNG SAI [LSL ───●─── USL] -->
+                    <div id="scan-no-log-banner" class="no-log-note"><span data-i18n="scan.noLog"></span><button class="btn btn-secondary" onclick="document.getElementById('file-input').click()" data-i18n="setup.choose"></button><button class="btn btn-ghost" onclick="loadBuiltInDemoKlippelLogs()" data-i18n="setup.demo"></button><button class="btn btn-ghost" onclick="switchTab('audit')" data-i18n="nav.audit"></button></div>
+                    <details class="scan-engineering"><summary data-i18n="scan.engineering"></summary><div class="engineering-content">                                <div class="scan-pill-filters">
+                                    <select id="scan-station-filter" class="pill-select" onchange="setLiveScanStationFilter(this.value)" title="Giới hạn tra cứu theo trạm đo" data-i18n-title="Giới hạn tra cứu theo trạm đo">
+                                        <option value="ALL" data-i18n="🏭 Tất cả trạm đo">🏭 Tất cả trạm</option>
+                                    </select>
+                                    <select class="pill-select" onchange="setLiveScanMatchMode(this.value)" title="Chế độ thuật toán so khớp" data-i18n-title="Chế độ thuật toán so khớp">
+                                        <option value="flex" data-i18n="🎯 Khớp 3-Tầng Linh Hoạt">🎯 3-Tầng O(1)</option>
+                                        <option value="exact" data-i18n="🔒 Khớp Chính Xác 100%">🔒 Chính xác</option>
+                                    </select>
+                                </div><div id="scan-match-details"></div>                    <!-- HÀNG 2: DẢI 6 THẺ THÔNG SỐ VẬT LÝ VỚI THANH DUNG SAI [LSL ───●─── USL] -->
                     <div id="parametric-snapshot-container"></div>
 
                     <!-- HÀNG 3: BẢNG HỒ SƠ KỸ THUẬT CHI TIẾT DUT & LỊCH SỬ ĐO LẠI (RETEST TRACEABILITY) -->
@@ -3393,7 +2823,7 @@ body.light-theme .qit-acoustic-ripple {
                             </div>
                         </div>
                     </div>
-
+</div></details>
                 </div>
             </section>
 
@@ -3898,8 +3328,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 
 /* ── Module: 00-i18n-dict.js ── */
-/* ════════════ TỪ ĐIỂN ĐA NGÔN NGỮ TOÀN DIỆN (VI, EN, JA, ZH) ════════════ */
-// Tự động biên dịch từ hệ thống kiểm tra chất lượng Klippel QC & SPC Six Sigma
+/* Offline UI translations: Vietnamese, English, Japanese, Chinese. */
 var I18N_DICT = {
     "vi": {
         "# Kiện #01 · Pallet A (Chuyền SAS101-01)": "# Kiện #01 · Pallet A (Chuyền SAS101-01)",
@@ -4929,7 +4358,68 @@ var I18N_DICT = {
         "Cách 1: Sử dụng nút ": "Cách 1: Sử dụng nút ",
         "Bấm nút ": "Bấm nút ",
         "ℹ️ Không tìm thấy chữ ": "ℹ️ Không tìm thấy chữ ",
-        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!"
+        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!",
+        "nav.scan": "Quét mã",
+        "nav.audit": "Đối soát",
+        "nav.analysis": "Phân tích",
+        "nav.cpk": "Thông số",
+        "nav.files": "Tệp đo",
+        "shell.tools": "Công cụ và cài đặt",
+        "setup.step": "Bước 1 · Nạp kết quả đo",
+        "setup.title": "Quét mã để kiểm tra sản phẩm",
+        "setup.intro": "Chọn tệp kết quả Klippel Summary. Sau đó quét mã trên sản phẩm để xem kết quả và biết lỗi ở bài đo nào.",
+        "setup.drop": "Kéo tệp kết quả đo vào đây",
+        "setup.choose": "Chọn tệp kết quả đo",
+        "setup.privacy": "Tệp chỉ được đọc trên máy này. Không có tệp nào được gửi lên mạng.",
+        "setup.process": "Mở màn hình quét",
+        "setup.options": "Nạp thư mục và các cách khác",
+        "setup.folder": "Chọn thư mục Summary",
+        "setup.summaryOnly": "Chỉ nạp tệp có chữ Summary; bỏ qua tệp âm thanh và cơ sở dữ liệu.",
+        "setup.skip": "Vào màn hình quét chưa nạp tệp",
+        "setup.noFiles": "Chưa có tệp để thử?",
+        "setup.demo": "Dùng dữ liệu mẫu",
+        "scan.ready": "Sẵn sàng nhận mã",
+        "scan.placeholder": "Quét hoặc nhập mã sản phẩm",
+        "scan.submit": "Kiểm tra",
+        "scan.clear": "Xóa ô nhập",
+        "scan.waiting": "Chờ quét mã",
+        "scan.instructions": "Quét mã trên sản phẩm. Kết quả đo sẽ hiện tại đây.",
+        "verdict.idle": "Chờ quét mã",
+        "verdict.pass": "ĐẠT · PASS",
+        "verdict.fail": "LỖI · FAIL",
+        "verdict.notfound": "KHÔNG CÓ DỮ LIỆU",
+        "verdict.duplicate": "QUÉT LẶP",
+        "scan.serial": "Mã sản phẩm",
+        "scan.notFoundHelp": "Kiểm tra mã, trạm đo và tệp đã nạp. Không có kết quả đo khớp với mã này.",
+        "scan.upperLimit": "Giới hạn trên",
+        "scan.lowerLimit": "Giới hạn dưới",
+        "scan.above": "Vượt giới hạn",
+        "scan.below": "Thiếu so với giới hạn",
+        "scan.overallFail": "Kết quả đo: lỗi",
+        "scan.noFailedMetric": "Tệp báo lỗi bài đo nhưng không có số đo vượt giới hạn. Mở chi tiết kỹ thuật để kiểm tra.",
+        "scan.runCount": "{0} lượt đo",
+        "scan.raw": "Mã đã quét",
+        "scan.normalized": "Mã chuẩn hóa",
+        "scan.engineering": "Chi tiết kỹ thuật và lịch sử quét",
+        "scan.demoMode": "Dữ liệu mẫu · Quét thử",
+        "scan.serialDemo": "Chỉ mã serial",
+        "scan.noLog": "Chưa nạp kết quả đo. Nạp tệp để tra kết quả theo mã sản phẩm.",
+        "scan.emptyHistory": "Chưa có lượt quét. Quét mã sản phẩm để bắt đầu.",
+        "scan.testResult": "Kết quả đo",
+        "scan.failedTest": "Bài đo không đạt",
+        "scan.measured": "Số đo",
+        "scan.session": "Phiên này",
+        "scan.scanned": "lượt quét",
+        "scan.passed": "đạt",
+        "scan.failed": "lỗi",
+        "scan.unmatchedCount": "{0} không có dữ liệu",
+        "scan.recent": "Vừa quét · xem lại",
+        "scan.allowedRange": "Khoảng cho phép",
+        "scan.noLowerLimit": "Không giới hạn dưới",
+        "scan.noUpperLimit": "Không giới hạn trên",
+        "scan.scaleBreak": "Ngắt thang",
+        "shell.export": "Xuất báo cáo Excel",
+        "shell.load": "Nạp tệp mới"
     },
     "en": {
         "hoặc chọn chế độ khởi động nhanh bên dưới:": "or pick a quick start below:",
@@ -5967,7 +5457,68 @@ var I18N_DICT = {
         "Cách 1: Sử dụng nút ": "Method 1: Use button ",
         "Bấm nút ": "Click button ",
         "ℹ️ Không tìm thấy chữ ": "ℹ️ Not found text ",
-        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Paste Serial / DUT ID list (1 per line).&#10;💡 Split groups: type '# Group Name' on separate line or paste 2 cols 'Group_Name [Tab] Serial' from Excel!"
+        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Paste Serial / DUT ID list (1 per line).&#10;💡 Split groups: type '# Group Name' on separate line or paste 2 cols 'Group_Name [Tab] Serial' from Excel!",
+        "nav.scan": "Scan",
+        "nav.audit": "Audit",
+        "nav.analysis": "Analysis",
+        "nav.cpk": "Metrics",
+        "nav.files": "Files",
+        "shell.tools": "Tools and settings",
+        "setup.step": "Step 1 · Load test results",
+        "setup.title": "Scan a unit. Know the result.",
+        "setup.intro": "Choose Klippel Summary results, then scan a product barcode to see its verdict and any failed tests.",
+        "setup.drop": "Drop test result files here",
+        "setup.choose": "Choose result files",
+        "setup.privacy": "Files stay on this computer. Nothing is uploaded.",
+        "setup.process": "Open scan station",
+        "setup.options": "Folder import and other options",
+        "setup.folder": "Choose Summary folder",
+        "setup.summaryOnly": "Load only files named Summary; skip audio and database files.",
+        "setup.skip": "Open scanner without files",
+        "setup.noFiles": "No files handy?",
+        "setup.demo": "Try demo data",
+        "scan.ready": "Ready for barcode",
+        "scan.placeholder": "Scan or enter serial",
+        "scan.submit": "Check",
+        "scan.clear": "Clear scan input",
+        "scan.waiting": "Waiting for a scan",
+        "scan.instructions": "Scan the product barcode. Its test result will appear here.",
+        "verdict.idle": "Waiting for a scan",
+        "verdict.pass": "PASS",
+        "verdict.fail": "FAIL",
+        "verdict.notfound": "NOT FOUND",
+        "verdict.duplicate": "SCANNED TWICE",
+        "scan.serial": "Serial",
+        "scan.notFoundHelp": "Check the barcode, station and loaded files. No matching test result.",
+        "scan.upperLimit": "Upper limit",
+        "scan.lowerLimit": "Lower limit",
+        "scan.above": "Over limit by",
+        "scan.below": "Below limit by",
+        "scan.overallFail": "Overall test failed",
+        "scan.noFailedMetric": "The log reports a failed test but no out-of-limit measurement. Open engineering details to investigate.",
+        "scan.runCount": "{0} test runs",
+        "scan.raw": "Raw barcode",
+        "scan.normalized": "Normalized barcode",
+        "scan.engineering": "Engineering details & scan history",
+        "scan.demoMode": "Demo data · Test scans",
+        "scan.serialDemo": "Serial only",
+        "scan.noLog": "No test results loaded. Choose files to look up product verdicts.",
+        "scan.emptyHistory": "No scans yet. Scan a product barcode to begin.",
+        "scan.testResult": "Test result",
+        "scan.failedTest": "Failed test",
+        "scan.measured": "Measured",
+        "scan.session": "This session",
+        "scan.scanned": "scanned",
+        "scan.passed": "passed",
+        "scan.failed": "failed",
+        "scan.unmatchedCount": "{0} not found",
+        "scan.recent": "Recent · review",
+        "scan.allowedRange": "Allowed range",
+        "scan.noLowerLimit": "No lower limit",
+        "scan.noUpperLimit": "No upper limit",
+        "scan.scaleBreak": "Scale break",
+        "shell.export": "Export Excel report",
+        "shell.load": "Load new files"
     },
     "ja": {
         "hoặc chọn chế độ khởi động nhanh bên dưới:": "または下のクイックスタートを選択:",
@@ -7005,7 +6556,68 @@ var I18N_DICT = {
         "Cách 1: Sử dụng nút ": "方法 1: 次のボタンを使用 ",
         "Bấm nút ": "ボタンをクリック ",
         "ℹ️ Không tìm thấy chữ ": "ℹ️ 次の文字列が見つかりません: ",
-        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Serial / DUT ID リストを貼り付け (1行1件)。&#10;💡 グループ分割: 別行に '# グループ名' を入力するか、Excelから 'グループ名 [Tab] Serial' の2列を貼り付けてください!"
+        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "Serial / DUT ID リストを貼り付け (1行1件)。&#10;💡 グループ分割: 別行に '# グループ名' を入力するか、Excelから 'グループ名 [Tab] Serial' の2列を貼り付けてください!",
+        "nav.scan": "スキャン",
+        "nav.audit": "照合",
+        "nav.analysis": "分析",
+        "nav.cpk": "測定値",
+        "nav.files": "ファイル",
+        "shell.tools": "ツールと設定",
+        "setup.step": "手順1 · 測定結果を読み込む",
+        "setup.title": "スキャンして、すぐ合否確認。",
+        "setup.intro": "Klippel Summaryの結果ファイルを読み込み、製品のバーコードをスキャンすると、合否と不合格の測定項目を確認できます。",
+        "setup.drop": "測定結果ファイルをここにドロップ",
+        "setup.choose": "結果ファイルを選択",
+        "setup.privacy": "ファイルはこのパソコン内でのみ処理され、外部へ送信されません。",
+        "setup.process": "スキャン画面を開く",
+        "setup.options": "フォルダー読込・その他の方法",
+        "setup.folder": "Summaryフォルダーを選択",
+        "setup.summaryOnly": "名前にSummaryを含むファイルのみ読込（音声・データベースは除外）。",
+        "setup.skip": "ファイルなしでスキャン画面を開く",
+        "setup.noFiles": "お試し用ファイルがない場合：",
+        "setup.demo": "サンプルデータで試す",
+        "scan.ready": "バーコード読取待機中",
+        "scan.placeholder": "スキャン、または製造番号を入力",
+        "scan.submit": "確認",
+        "scan.clear": "入力をクリア",
+        "scan.waiting": "スキャン待ち",
+        "scan.instructions": "製品のバーコードをスキャンすると、測定結果がここに表示されます。",
+        "verdict.idle": "スキャン待ち",
+        "verdict.pass": "合格 · PASS",
+        "verdict.fail": "不合格 · FAIL",
+        "verdict.notfound": "データなし",
+        "verdict.duplicate": "読取済み",
+        "scan.serial": "製造番号",
+        "scan.notFoundHelp": "バーコード、測定ステーション、読込ファイルを確認してください。一致する結果がありません。",
+        "scan.upperLimit": "上限値",
+        "scan.lowerLimit": "下限値",
+        "scan.above": "上限超過量",
+        "scan.below": "下限不足量",
+        "scan.overallFail": "総合判定：不合格",
+        "scan.noFailedMetric": "ログは不合格ですが、規格外の測定値は記録されていません。技術詳細を確認してください。",
+        "scan.runCount": "測定回数：{0}",
+        "scan.raw": "読取コード",
+        "scan.normalized": "正規化コード",
+        "scan.engineering": "技術詳細・スキャン履歴",
+        "scan.demoMode": "サンプルデータ · 読取テスト",
+        "scan.serialDemo": "製造番号のみ",
+        "scan.noLog": "測定結果が未読込です。ファイルを読み込むと製品の合否を照合できます。",
+        "scan.emptyHistory": "履歴はありません。製品のバーコードをスキャンしてください。",
+        "scan.testResult": "測定結果",
+        "scan.failedTest": "不合格の測定項目",
+        "scan.measured": "測定値",
+        "scan.session": "今回の集計",
+        "scan.scanned": "スキャン",
+        "scan.passed": "合格",
+        "scan.failed": "不合格",
+        "scan.unmatchedCount": "{0} 件データなし",
+        "scan.recent": "直近・選択して再表示",
+        "scan.allowedRange": "許容範囲",
+        "scan.noLowerLimit": "下限なし",
+        "scan.noUpperLimit": "上限なし",
+        "scan.scaleBreak": "目盛省略",
+        "shell.export": "Excelレポート出力",
+        "shell.load": "新しいファイルを読込"
     },
     "zh": {
         "hoặc chọn chế độ khởi động nhanh bên dưới:": "或选择下方的快速启动方式：",
@@ -8043,7 +7655,68 @@ var I18N_DICT = {
         "Cách 1: Sử dụng nút ": "方法 1：使用按钮 ",
         "Bấm nút ": "点击按钮 ",
         "ℹ️ Không tìm thấy chữ ": "ℹ️ 未找到文字 ",
-        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "粘贴序列号 / DUT 列表 (每行一个)。&#10;💡 多组分割：在单独行输入 '# 组名称' 或从 Excel 粘贴两列 '组名称 [Tab] 序列号'！"
+        "Dán danh sách mã Serial / DUT (mỗi mã 1 dòng).&#10;💡 Tách nhiều Group: gõ '# Tên Group' trên dòng riêng hoặc dán 2 cột 'Tên_Group [Tab] Mã_Serial' từ Excel!": "粘贴序列号 / DUT 列表 (每行一个)。&#10;💡 多组分割：在单独行输入 '# 组名称' 或从 Excel 粘贴两列 '组名称 [Tab] 序列号'！",
+        "nav.scan": "扫码",
+        "nav.audit": "核对",
+        "nav.analysis": "分析",
+        "nav.cpk": "参数",
+        "nav.files": "文件",
+        "shell.tools": "工具与设置",
+        "setup.step": "第1步 · 导入测试结果",
+        "setup.title": "扫码，即刻确认合格与否。",
+        "setup.intro": "导入 Klippel Summary 结果文件，再扫描产品条码，即可查看合格与否及未通过的测试项目。",
+        "setup.drop": "将测试结果文件拖到此处",
+        "setup.choose": "选择结果文件",
+        "setup.privacy": "文件仅在本机处理，不会上传。",
+        "setup.process": "打开扫码界面",
+        "setup.options": "导入文件夹及其他选项",
+        "setup.folder": "选择 Summary 文件夹",
+        "setup.summaryOnly": "仅导入名称含 Summary 的文件，跳过音频和数据库文件。",
+        "setup.skip": "暂不导入，进入扫码界面",
+        "setup.noFiles": "手边没有文件？",
+        "setup.demo": "试用示例数据",
+        "scan.ready": "等待扫描条码",
+        "scan.placeholder": "扫描或输入序列号",
+        "scan.submit": "检查",
+        "scan.clear": "清空输入",
+        "scan.waiting": "等待扫码",
+        "scan.instructions": "扫描产品条码，测试结果将显示在此处。",
+        "verdict.idle": "等待扫码",
+        "verdict.pass": "合格 · PASS",
+        "verdict.fail": "不合格 · FAIL",
+        "verdict.notfound": "未找到数据",
+        "verdict.duplicate": "重复扫码",
+        "scan.serial": "序列号",
+        "scan.notFoundHelp": "请检查条码、测试工位及已导入的文件，没有匹配的测试结果。",
+        "scan.upperLimit": "上限",
+        "scan.lowerLimit": "下限",
+        "scan.above": "超出上限",
+        "scan.below": "低于下限",
+        "scan.overallFail": "总体测试不合格",
+        "scan.noFailedMetric": "日志报告测试不合格，但未记录超限测量值。请展开技术详情查看。",
+        "scan.runCount": "{0} 次测试",
+        "scan.raw": "原始条码",
+        "scan.normalized": "标准化条码",
+        "scan.engineering": "技术详情与扫码记录",
+        "scan.demoMode": "示例数据 · 扫码测试",
+        "scan.serialDemo": "仅序列号",
+        "scan.noLog": "尚未导入测试结果，请选择文件以查询产品测试结果。",
+        "scan.emptyHistory": "暂无扫码记录，请扫描产品条码开始。",
+        "scan.testResult": "测试结果",
+        "scan.failedTest": "未通过的测试",
+        "scan.measured": "测量值",
+        "scan.session": "本次统计",
+        "scan.scanned": "次扫码",
+        "scan.passed": "合格",
+        "scan.failed": "不合格",
+        "scan.unmatchedCount": "{0} 次未找到数据",
+        "scan.recent": "最近扫码 · 回看",
+        "scan.allowedRange": "允许范围",
+        "scan.noLowerLimit": "无下限",
+        "scan.noUpperLimit": "无上限",
+        "scan.scaleBreak": "刻度省略",
+        "shell.export": "导出 Excel 报表",
+        "shell.load": "导入新文件"
     }
 };
 
@@ -8403,6 +8076,8 @@ let hourlyChartInstance = null;
 let productionTimelineChartInstance = null;
 
 function resetAllData() {
+    // Invalidate a yielded draft before clearing the published dataset.
+    if (typeof calculationVersion !== 'undefined') calculationVersion++;
     loadedFilesMap.clear();
     dictLookupClean.clear();
     dictLookupSeri.clear();
@@ -8582,10 +8257,8 @@ function parseLogTimestamp(dateStr, timeStr, utcStr) {
 function isRecordPass(rec) {
     if (!rec) return false;
     const all = Array.isArray(rec.errors) ? rec.errors : Array.from(rec.errors || []);
-    const visible = all.filter(isErrorVisible);
-    if (visible.length > 0) return false;
-    const hasHidden = all.length !== visible.length;
-    return hasHidden ? true : (rec.verdictOverall === 1);
+    for (const error of all) if (isErrorVisible(error)) return false;
+    return all.length ? true : (rec.verdictOverall === 1);
 }
 
 function isErrorVisible(errName) {
@@ -8600,6 +8273,8 @@ function getMappedName(rawErr) {
 function activeErrors(errorsArray) {
     if (!errorsArray) return [];
     const arr = Array.isArray(errorsArray) ? errorsArray : Array.from(errorsArray);
+    // Most records have no defects; don't allocate another empty array per pass.
+    if (!arr.length) return arr;
     return arr.filter(isErrorVisible);
 }
 
@@ -8610,7 +8285,8 @@ function activeErrors(errorsArray) {
  */
 function calcMean(values) {
     if (!values || values.length === 0) return 0;
-    const sum = values.reduce((acc, v) => acc + v, 0);
+    let sum = 0;
+    for (let i = 0; i < values.length; i++) sum += values[i];
     return sum / values.length;
 }
 
@@ -8620,7 +8296,8 @@ function calcMean(values) {
 function calcStdDev(values, mean) {
     if (!values || values.length < 2) return 0;
     const m = (typeof mean === 'number') ? mean : calcMean(values);
-    const sumSq = values.reduce((acc, v) => acc + Math.pow(v - m, 2), 0);
+    let sumSq = 0;
+    for (let i = 0; i < values.length; i++) sumSq += Math.pow(values[i] - m, 2);
     return Math.sqrt(sumSq / (values.length - 1));
 }
 
@@ -8632,13 +8309,16 @@ function calcProcessCapability(values, lsl, usl) {
         return { n: values ? values.length : 0, mean: 0, stdDev: 0, min: 0, max: 0, cp: null, cpk: null, cpl: null, cpu: null };
     }
 
-    const mean = calcMean(values);
-    const stdDev = calcStdDev(values, mean);
+    let sum = 0;
     let min = Infinity, max = -Infinity;
-    values.forEach(v => {
+    for (let i = 0; i < values.length; i++) {
+        const v = values[i];
+        sum += v;
         if (v < min) min = v;
         if (v > max) max = v;
-    });
+    }
+    const mean = sum / values.length;
+    const stdDev = calcStdDev(values, mean);
 
     let cp = null, cpl = null, cpu = null, cpk = null;
 
@@ -8715,12 +8395,13 @@ function createHistogramBins(values, binCount = 15, lsl = null, usl = null) {
         labels.push(binMid >= 100 ? binMid.toFixed(1) : (binMid >= 1 ? binMid.toFixed(2) : binMid.toExponential(2)));
     }
 
-    values.forEach(v => {
+    for (let i = 0; i < values.length; i++) {
+        const v = values[i];
         let idx = Math.floor((v - plotMin) / binWidth);
         if (idx < 0) idx = 0;
         if (idx >= binCount) idx = binCount - 1;
         counts[idx]++;
-    });
+    }
 
     return { bins, labels, counts, binWidth, plotMin, plotMax };
 }
@@ -8879,22 +8560,79 @@ function extractStationFromFileName(fileName) {
  * Hàm kích hoạt xử lý tệp từ nút bấm trên màn hình setup
  */
 function processFiles() {
-    processMultipleLogFiles(filesToLoad);
+    return processMultipleLogFiles(filesToLoad);
+}
+
+// Numeric columns own the measurements; the familiar object shape is a temporary view.
+// Limits/units are interned per column, not assumed constant within a file.
+function createMetricColumns(schema, capacity) {
+    return new Map(schema.metricCols.map(m => [m.metricKey, {
+        values: new Float64Array(capacity).fill(NaN),
+        variants: new Uint32Array(capacity), metadata: [], keys: new Map(), column: m
+    }]));
+}
+
+function metricValue(record, key) {
+    if (!record._columns) return record.metrics?.[key]?.value;
+    const col = record._columns.get(key);
+    if (!col) return undefined;
+    const value = col.values[record._row];
+    return Number.isNaN(value) ? undefined : value;
+}
+
+const measurementRecordPrototype = {
+    toJSON() {
+        const { _columns, _row, _order, _previousFull, _previousSerial, ...fields } = this;
+        return { ...fields, metrics: this.metrics };
+    },
+    get metrics() {
+        const result = {};
+        for (const [key, col] of this._columns) {
+            const value = col.values[this._row];
+            if (!Number.isNaN(value)) {
+                const meta = col.metadata[col.variants[this._row]];
+                result[key] = { name: meta.name, condition: meta.condition, value,
+                    unit: meta.unit, minLimit: meta.minLimit, maxLimit: meta.maxLimit };
+            }
+        }
+        return result;
+    }
+};
+
+function linkRecordLookup(map, key, record, previousKey) {
+    if (!key) return;
+    const previous = map.get(key);
+    if (!previous || !previous.timestamp || !record.timestamp || record.timestamp >= previous.timestamp) {
+        record[previousKey] = previous || null;
+        map.set(key, record);
+    } else {
+        record[previousKey] = previous[previousKey] || null;
+        previous[previousKey] = record;
+    }
 }
 
 /**
  * Xử lý danh sách nhiều file log đầu vào
  */
 let importQueue = Promise.resolve();
+let isImportRunning = false;
+let isImportCancelled = false;
+function cancelLogImport() { if (isImportRunning) isImportCancelled = true; }
 
-async function runImportSteps(steps) {
+async function runImportSteps(steps, onProgress = null) {
     let start = performance.now();
-    while (!steps.next().done) {
+    let result;
+    while (!(result = steps.next()).done) {
+        if (onProgress) {
+            onProgress(result.value);
+            if (isImportCancelled) { steps.return(); return false; }
+        }
         if (performance.now() - start >= 12) {
             await yieldToUI();
             start = performance.now();
         }
     }
+    return true;
 }
 
 function processMultipleLogFiles(fileList) {
@@ -8905,6 +8643,8 @@ function processMultipleLogFiles(fileList) {
 }
 
 async function importLogBatch(fileList) {
+    isImportRunning = true;
+    isImportCancelled = false;
 
     showSplash(_t('ĐANG NẠP DỮ LIỆU...'), _t('Đang xử lý {0} tệp log Klippel QC', fileList.length));
     setProcessingButtonState(true, _t('ĐANG ĐỌC & PHÂN TÍCH TỆP...'));
@@ -8913,11 +8653,22 @@ async function importLogBatch(fileList) {
 
     try {
         for (let i = 0; i < fileList.length; i++) {
+            if (isImportCancelled) break;
             const file = fileList[i];
             showSplash(null, `${i + 1} / ${fileList.length} · ${file.name}`);
             const fileId = `FILE_${Date.now()}_${i}_${Math.random().toString(36).substr(2, 4)}`;
             const textContent = await readFileAsText(file);
-            await runImportSteps(parseLogSteps(textContent, file.name, fileId));
+            const before = { lines: totalLinesParsed, metrics: new Map(Array.from(allKnownMetrics, ([k, v]) => [k, { ...v }])),
+                errors: new Set(allKnownErrors), unique: new Set(uniqueErrorsInFile) };
+            const complete = await runImportSteps(parseLogSteps(textContent, file.name, fileId), progress => {
+                if (progress) showSplash(null, `${i + 1} / ${fileList.length} · ${file.name} · ${Math.floor(progress * 100)}% · Esc`);
+            });
+            if (!complete) {
+                totalLinesParsed = before.lines; allKnownMetrics = before.metrics;
+                allKnownErrors = before.errors; uniqueErrorsInFile = before.unique;
+                break;
+            }
+            showSplash(null, `${i + 1} / ${fileList.length} · ${file.name}`);
         }
 
         await completeImport();
@@ -8926,6 +8677,7 @@ async function importLogBatch(fileList) {
         showToast(_t('❌ Đã xảy ra lỗi khi đọc tệp: {0}', err.message), 'error');
         setProcessingButtonState(false, _t('TIẾN HÀNH XỬ LÝ DỮ LIỆU'));
     } finally {
+        isImportRunning = false;
         hideSplash();
     }
 }
@@ -8953,17 +8705,18 @@ function processSingleLogFile(rawContent, fileName, fileId) {
 function* parseLogSteps(rawContent, fileName, fileId) {
     if (!rawContent || !rawContent.trim()) return;
 
-    const lines = rawContent.split(/\r?\n/).map(l => l.replace(/\r$/, '')).filter(line => line.trim().length > 0);
+    const lines = [];
+    let offset = 0, lineCount = 0;
+    while (offset < rawContent.length) {
+        const end = rawContent.indexOf('\n', offset);
+        const line = rawContent.slice(offset, end < 0 ? rawContent.length : end).replace(/\r$/, '');
+        if (line.trim()) lines.push(line);
+        offset = end < 0 ? rawContent.length : end + 1;
+        if (++lineCount % 4096 === 0) yield offset / rawContent.length * 0.1;
+    }
     if (lines.length < 2) return;
 
     // Dọn dẹp bản ghi cũ nếu tệp này từng được nạp trước đó để tránh nhân bản dữ liệu
-    for (let [fId, fInfo] of loadedFilesMap.entries()) {
-        if (fInfo.fileName === fileName) {
-            timelineData = timelineData.filter(r => r.fileId !== fId);
-            loadedFilesMap.delete(fId);
-            break;
-        }
-    }
 
     // 1. Tự động nhận diện ký tự phân tách (Delimiter Detection)
     const delimiter = detectDelimiter(lines.slice(0, 15));
@@ -8981,10 +8734,16 @@ function* parseLogSteps(rawContent, fileName, fileId) {
     let stationName = metadata.stationName || 'Station_Unknown';
     const fileRecords = [];
     const stimulusSet = new Set();
+    const columns = createMetricColumns(schema, lines.length - headerRowIndex - 1);
+    const taskPool = new Map();
+    const gradePool = new Map();
+    const stringPool = new Map();
+    // Copy substrings so a small identifier cannot retain an entire source log.
+    const intern = s => { if (!stringPool.has(s)) stringPool.set(s, (' ' + s).slice(1)); return stringPool.get(s); };
 
     // 4. Bóc tách từng bản ghi đo kiểm
     for (let rowIdx = headerRowIndex + 1; rowIdx < lines.length; rowIdx++) {
-        if (rowIdx % 256 === 0) yield;
+        if (rowIdx % 256 === 0) yield 0.1 + rowIdx / lines.length * 0.9;
         const line = lines[rowIdx];
         const cols = splitDelimitedLine(line, delimiter);
         if (cols.length < 2) continue;
@@ -9017,11 +8776,12 @@ function* parseLogSteps(rawContent, fileName, fileId) {
         }
 
         // Parse Task Verdicts (3 trạng thái: 1 PASS, 0 FAIL, -1 NOT TESTED)
-        const rawErrors = [];
-        const notTestedTasks = [];
-        const taskVerdicts = {};
-
-        schema.verdictCols.forEach(vCol => {
+        let taskKey = '';
+        for (const c of schema.verdictCols) taskKey += (cols[c.index] || '') + '\u0000';
+        let tasks = taskPool.get(taskKey);
+        if (!tasks) {
+        const rawErrors = [], notTestedTasks = [], taskVerdicts = {};
+        for (const vCol of schema.verdictCols) {
             const rawVal = (cols[vCol.index] || '').toUpperCase();
             if (rawVal === '-1' || rawVal === '' || rawVal === 'NA' || rawVal === 'N/A' || rawVal === 'SKIP') {
                 notTestedTasks.push(vCol.name);
@@ -9032,7 +8792,11 @@ function* parseLogSteps(rawContent, fileName, fileId) {
             } else {
                 taskVerdicts[vCol.name] = 1;
             }
-        });
+        }
+        tasks = { taskVerdicts, errors: rawErrors, notTested: notTestedTasks };
+        taskPool.set(taskKey, tasks);
+        }
+        const rawErrors = tasks.errors;
 
         // Parse Task Grades (Grade-Task)
         const taskGrades = {};
@@ -9044,29 +8808,46 @@ function* parseLogSteps(rawContent, fileName, fileId) {
         });
 
         // 100% Khai thác Giá trị Đo Liên tục & Dung sai (Parametric Measurements)
-        const metricsData = {};
+        const recordRow = rowIdx - headerRowIndex - 1;
         schema.metricCols.forEach(mCol => {
             const valStr = cols[mCol.valueIndex];
             if (valStr !== undefined && valStr !== '' && valStr.toUpperCase() !== 'NAN') {
                 const numVal = parseFloat(valStr);
                 if (!isNaN(numVal)) {
-                    const actualUnit = (mCol.unitIndex !== -1 && cols[mCol.unitIndex])
-                        ? normalizeKlippelUnit(cols[mCol.unitIndex], mCol.unit)
-                        : mCol.unit;
+                    const col = columns.get(mCol.metricKey);
+                    const rawUnit = mCol.unitIndex !== -1 ? cols[mCol.unitIndex] : '';
+                    const rawMin = mCol.minLimitIndex !== -1 ? cols[mCol.minLimitIndex] : '';
+                    const rawMax = mCol.maxLimitIndex !== -1 ? cols[mCol.maxLimitIndex] : '';
+                    let variant = col.lastVariant;
+                    if (variant === undefined || rawUnit !== col.lastUnit || rawMin !== col.lastMin || rawMax !== col.lastMax) {
+                    const actualUnit = rawUnit ? normalizeKlippelUnit(rawUnit, mCol.unit) : mCol.unit;
 
                     if (mCol.condition) stimulusSet.add(mCol.condition);
 
                     const minLimVal = mCol.minLimitIndex !== -1 ? parseFloat(cols[mCol.minLimitIndex]) : null;
                     const maxLimVal = mCol.maxLimitIndex !== -1 ? parseFloat(cols[mCol.maxLimitIndex]) : null;
 
-                    metricsData[mCol.metricKey] = {
+                    const metricMeta = {
                         name: mCol.metricName,
                         condition: mCol.condition,
-                        value: numVal,
                         unit: actualUnit,
                         minLimit: (minLimVal !== null && !isNaN(minLimVal)) ? minLimVal : null,
                         maxLimit: (maxLimVal !== null && !isNaN(maxLimVal)) ? maxLimVal : null
                     };
+                    const variantKey = JSON.stringify([actualUnit, String(metricMeta.minLimit), String(metricMeta.maxLimit)]);
+                    variant = col.keys.get(variantKey);
+                    if (variant === undefined) {
+                        variant = col.metadata.length;
+                        col.keys.set(variantKey, variant);
+                        col.metadata.push(metricMeta);
+                    }
+                    col.lastVariant = variant; col.lastUnit = rawUnit; col.lastMin = rawMin; col.lastMax = rawMax;
+                    }
+                    col.values[recordRow] = numVal;
+                    col.variants[recordRow] = variant;
+                    const metricMeta = col.metadata[variant];
+                    const actualUnit = metricMeta.unit;
+                    if (mCol.condition) stimulusSet.add(mCol.condition);
 
                     // Đăng ký thông số vào danh mục toàn hệ thống
                     if (!allKnownMetrics.has(mCol.metricKey)) {
@@ -9074,8 +8855,8 @@ function* parseLogSteps(rawContent, fileName, fileId) {
                             metricName: mCol.metricName,
                             condition: mCol.condition,
                             unit: actualUnit,
-                            minLimit: metricsData[mCol.metricKey].minLimit,
-                            maxLimit: metricsData[mCol.metricKey].maxLimit,
+                            minLimit: metricMeta.minLimit,
+                            maxLimit: metricMeta.maxLimit,
                             sampleCount: 0
                         });
                     }
@@ -9095,46 +8876,56 @@ function* parseLogSteps(rawContent, fileName, fileId) {
             stationName = extractStationFromFileName(fileName);
         }
 
+        const gradeKey = JSON.stringify(taskGrades);
+        if (!gradePool.has(gradeKey)) gradePool.set(gradeKey, taskGrades);
         const record = {
+            __proto__: measurementRecordPrototype,
+            _columns: columns,
+            _row: recordRow,
+            _order: totalLinesParsed,
             id: `${fileId}_${rowIdx}`,
             fileId,
             fileName,
             stationName,
-            rawSN: rawSNCandidate,
-            displayID: idInfo.displayID,
-            cleanSN: idInfo.cleanSN,
-            cleanSeri: idInfo.cleanSeri,
-            modelName: idInfo.modelName,
-            serialNo: idInfo.serialNo,
+            rawSN: intern(rawSNCandidate),
+            displayID: intern(idInfo.displayID),
+            cleanSN: intern(idInfo.cleanSN),
+            cleanSeri: intern(idInfo.cleanSeri),
+            modelName: intern(idInfo.modelName),
+            serialNo: intern(idInfo.serialNo),
             isNoSeri: idInfo.isNoSeri,
             timestamp,
-            dateStr,
-            timeStr,
-            userName,
-            dbPath: rawDbPath,
+            dateStr: intern(dateStr),
+            timeStr: intern(timeStr),
+            userName: intern(userName),
+            dbPath: intern(rawDbPath),
             verdictOverall,
-            errors: rawErrors,
-            notTested: notTestedTasks,
-            taskVerdicts,
-            taskGrades,
-            metrics: metricsData
+            errors: tasks.errors,
+            notTested: tasks.notTested,
+            taskVerdicts: tasks.taskVerdicts,
+            taskGrades: gradePool.get(gradeKey)
         };
 
         fileRecords.push(record);
-        timelineData.push(record);
+    }
 
+    // Publish only complete files; Escape during parsing cannot leave orphan rows.
+    for (const [fId, fInfo] of loadedFilesMap) {
+        if (fInfo.fileName === fileName) {
+            timelineData = timelineData.filter(r => r.fileId !== fId);
+            loadedFilesMap.delete(fId);
+            break;
+        }
+    }
+    for (const record of fileRecords) {
+        timelineData.push(record);
+        const idInfo = record;
         // Lưu vào các bảng tra cứu nhanh Multi-Index
         if (idInfo.cleanSN) {
-            const existing = dictLookupClean.get(idInfo.cleanSN);
-            if (!existing || !existing.timestamp || !timestamp || timestamp >= existing.timestamp) {
-                dictLookupClean.set(idInfo.cleanSN, record);
-            }
+            linkRecordLookup(dictLookupClean, idInfo.cleanSN, record, '_previousFull');
         }
         if (idInfo.cleanSeri && idInfo.cleanSeri !== idInfo.cleanSN) {
-            const existing = dictLookupSeri.get(idInfo.cleanSeri);
-            if (!existing || !existing.timestamp || !timestamp || timestamp >= existing.timestamp) {
-                dictLookupSeri.set(idInfo.cleanSeri, record);
-            }
+            linkRecordLookup(dictLookupSeri, idInfo.cleanSeri, record, '_previousSerial');
         }
         if (idInfo.modelName) {
             if (!dictLookupModel.has(idInfo.modelName)) {
@@ -9381,7 +9172,9 @@ async function completeImport() {
     if (setupScr) setupScr.classList.add('hidden');
     if (mainScr) mainScr.classList.remove('hidden');
 
-    await runImportSteps(recalculateSteps());
+    await applyFileFiltersAndRecalculate();
+    // Prepare feedback once, not during the first time-critical barcode scan.
+    if (!audioMuted) { await yieldToUI(); try { getAudioContext(); } catch (e) {} }
     showToast(_t('✅ Đã nạp thành công {0} tệp ({1} bản ghi đo)!', loadedFilesMap.size, timelineData.length.toLocaleString()), 'success');
 }
 
@@ -9592,27 +9385,34 @@ function findAllRecordsForDUT(record) {
     const targetClean = record.cleanSN;
     const targetSeri = record.cleanSeri;
     const pool = (filteredTimelineData && filteredTimelineData.length > 0) ? filteredTimelineData : timelineData;
-    // Bộ lọc tạo mảng mới. WeakMap cho phép giải phóng chỉ mục cũ khi đổi tập dữ liệu.
+    // Only retain matching histories, not two arrays and map entries per DUT.
     let index = historyIndexes.get(pool);
     if (!index || index.length !== pool.length) {
-        index = { length: pool.length, full: new Map(), serial: new Map() };
-        pool.forEach((r, i) => {
-            for (const [key, map] of [[r.cleanSN, index.full], [r.cleanSeri, index.serial]]) {
-                if (!key) continue;
-                if (!map.has(key)) map.set(key, []);
-                map.get(key).push(i);
-            }
-        });
+        index = { length: pool.length, records: new WeakMap() };
         historyIndexes.set(pool, index);
     }
-    const positions = new Set(index.full.get(targetClean));
-    if (targetSeri && targetSeri.length >= 4) {
-        for (const i of index.serial.get(targetSeri) || []) positions.add(i);
-    }
-    // Giữ thứ tự nhập nếu hai lần đo trùng thời gian.
-    return Array.from(positions).sort((a, b) =>
-        (pool[a].timestamp?.getTime() || 0) - (pool[b].timestamp?.getTime() || 0) || a - b
-    ).map(i => pool[i]);
+    if (index.records.has(record)) return index.records.get(record);
+    const matchSerial = targetSeri && targetSeri.length >= 4;
+    let result;
+    if (record._columns) {
+        const matches = new Set();
+        const allowed = r => loadedFilesMap.has(r.fileId) && (pool === timelineData ||
+            (currentActiveFileFilter === 'ALL' ? loadedFilesMap.get(r.fileId).active : r.fileId === currentActiveFileFilter));
+        const collect = (head, key) => {
+            for (let r = head; r; r = r[key]) if (allowed(r)) matches.add(r);
+        };
+        collect(dictLookupClean.get(targetClean), '_previousFull');
+        if (matchSerial) {
+            collect(dictLookupSeri.get(targetSeri), '_previousSerial');
+            for (let r = dictLookupClean.get(targetSeri); r; r = r._previousFull) {
+                if (r.cleanSeri === targetSeri && allowed(r)) matches.add(r);
+            }
+        }
+        result = Array.from(matches).sort((a, b) => a._order - b._order);
+    } else result = pool.filter(r => r.cleanSN === targetClean || (matchSerial && r.cleanSeri === targetSeri));
+    result.sort((a, b) => (a.timestamp?.getTime() || 0) - (b.timestamp?.getTime() || 0));
+    index.records.set(record, result);
+    return result;
 }
 
 /**
@@ -9700,9 +9500,15 @@ function findRecordByBarcode(rawScan, stationFilter) {
  * Tra cứu theo lô cho checklist. Chỉ cần bản ghi hiện tại, không lấy lịch sử
  * retest. Mỗi lần dựng bảng / xuất báo cáo dùng một bộ tra cứu riêng.
  */
+let lastAuditLookup = null;
 function createAuditLookup() {
     if (!loadedFilesMap.size) return () => null;
     const station = liveScanSession.stationFilter || 'ALL';
+    const key = [station, CFG.MIN_SCAN_LEN, CFG.ALLOW_REVERSE_MATCH, CFG.REVERSE_MIN_RATIO,
+        CFG.SCAN_MATCH_MODE, CFG.AUTO_TRIM_PREFIX, CFG.AUTO_TRIM_SUFFIX, CFG.TRIM_SCAN_WHITESPACE,
+        dictLookupClean.size, dictLookupSeri.size].join('|');
+    if (lastAuditLookup?.key === key && lastAuditLookup.full === dictLookupClean &&
+        lastAuditLookup.pool === filteredTimelineData) return lastAuditLookup.lookup;
     let full = dictLookupClean;
     let serial = dictLookupSeri;
     if (station !== 'ALL') {
@@ -9760,7 +9566,7 @@ function createAuditLookup() {
     }
 
     const cache = new Map();
-    return raw => {
+    const lookup = raw => {
         if (cache.has(raw)) return cache.get(raw);
         const scan = getAlphaNum(preprocessRawScan(raw));
         let record = null;
@@ -9772,6 +9578,8 @@ function createAuditLookup() {
         cache.set(raw, match);
         return match;
     };
+    lastAuditLookup = { key, full: dictLookupClean, pool: filteredTimelineData, lookup };
+    return lookup;
 }
 
 /**
@@ -9847,56 +9655,113 @@ function matchScanToTargets(rawScan, targets, mode) {
  * Áp dụng bộ lọc tệp/trạm đo và tính toán lại toàn bộ KPI, Pareto, Ma trận, Tương quan, Cpk
  */
 function applyFileFiltersAndRecalculate() {
+    if (calculationPromise || timelineData.length >= 10000) return recalculateAsync();
     const steps = recalculateSteps();
     while (!steps.next().done) { /* Đồng bộ khi đổi bộ lọc */ }
+    renderAllViews();
+    return Promise.resolve();
+}
+
+let calculationVersion = 0;
+let calculationPromise = null;
+const analysisState = () => [filteredTimelineData, analysisData, matrixData, correlationData,
+    shiftData, productionTimelineData, benchmarkData, parametricAnalysisMap];
+function restoreAnalysisState(s) {
+    [filteredTimelineData, analysisData, matrixData, correlationData, shiftData,
+        productionTimelineData, benchmarkData, parametricAnalysisMap] = s;
+}
+
+function recalculateAsync() {
+    calculationVersion++;
+    if (calculationPromise) return calculationPromise;
+    showToast(_t('ĐANG NẠP DỮ LIỆU...'), 'info');
+    calculationPromise = (async () => {
+        await yieldToUI();
+        let version;
+        do {
+            version = calculationVersion;
+            const published = analysisState();
+            let draft = published.slice();
+            const steps = recalculateSteps();
+            let done = false;
+            while (!done && version === calculationVersion) {
+                restoreAnalysisState(draft);
+                const start = performance.now();
+                try {
+                    do { done = steps.next().done; } while (!done && performance.now() - start < 10);
+                    draft = analysisState();
+                } finally { restoreAnalysisState(published); }
+                if (!done) await yieldToUI();
+            }
+            if (version === calculationVersion) restoreAnalysisState(draft);
+        } while (version !== calculationVersion);
+    })().finally(() => { calculationPromise = null; renderAllViews(); });
+    return calculationPromise;
 }
 
 function* recalculateSteps() {
+    const sourceKey = JSON.stringify([currentActiveFileFilter,
+        Array.from(loadedFilesMap, ([id, f]) => [id, f.recordCount, f.active]),
+        hiddenErrors, errorAliases, comboErrorMode,
+        Object.entries(CFG).filter(([k]) => k !== 'GAP_THRESHOLD_MIN')]);
+    const reuse = filteredTimelineData._sourceKey === sourceKey;
     // 1. Lọc tập bản ghi dữ liệu theo tệp kích hoạt
-    if (currentActiveFileFilter === 'ALL') {
+    if (!reuse && currentActiveFileFilter === 'ALL') {
+        let previousFile, active;
         filteredTimelineData = timelineData.filter(r => {
-            const fInfo = loadedFilesMap.get(r.fileId);
-            return fInfo ? fInfo.active : true;
+            if (r.fileId !== previousFile) {
+                previousFile = r.fileId;
+                active = loadedFilesMap.get(r.fileId)?.active ?? true;
+            }
+            return active;
         });
-    } else {
+    } else if (!reuse) {
         filteredTimelineData = timelineData.filter(r => r.fileId === currentActiveFileFilter);
     }
+    filteredTimelineData._sourceKey = sourceKey;
+    const eventsChanged = !reuse || analysisData._gap !== currentGapThreshold;
 
     // 2. Tính toán KPI & Pareto Lỗi
     yield;
-    calculateAnalysisKPIs();
+    if (eventsChanged) yield* analysisKPISteps();
 
     // 3. Tính toán Ma Trận Đa Lượt Đo (Multi-Run Matrix)
     yield;
-    calculateMatrixData();
+    if (eventsChanged || matrixData._mode !== matrixEvalMode) yield* matrixSteps();
 
     // 4. Tính toán Ma Trận Tương Quan Lỗi Chéo (Defect Co-occurrence Matrix)
     yield;
-    calculateCorrelationData();
+    if (eventsChanged) yield* correlationSteps();
 
     // 5. Tính toán Phân Tích Ca Kíp (Shift Analytics) & Diễn Biến Sản Xuất Đa Khung Giờ
     yield;
-    calculateShiftData();
+    if (!reuse) yield* shiftSteps();
     yield;
-    calculateProductionTimelineData();
+    if (!reuse || productionTimelineData.interval !== currentProductionInterval ||
+        productionTimelineData.defectFilter !== currentProductionDefectFilter) yield* productionTimelineSteps();
 
     // 6. Tính toán So Sánh Năng Lực Trạm & Model (Benchmarking)
     yield;
-    calculateBenchmarkData();
+    if (!reuse) yield* benchmarkSteps();
 
     // 7. Tính toán Thống kê Thông số Đo & Năng lực Cpk
     yield;
-    yield* parametricSteps();
+    if (!reuse) yield* parametricSteps();
 
     // 8. Cập nhật giao diện toàn diện
-    renderAllViews();
 }
+
+function finishSteps(steps) { while (!steps.next().done) {} }
 
 /**
  * Tính toán các chỉ số chất lượng FPY, Final Yield, Retest và Bảng Pareto Lỗi
  */
 function calculateAnalysisKPIs() {
+    finishSteps(analysisKPISteps());
+}
+function* analysisKPISteps() {
     analysisData = {
+        _gap: currentGapThreshold,
         rawRecordsCount: filteredTimelineData.length,
         uniqueUnitsCount: 0,
         passCount: 0,
@@ -9914,26 +9779,33 @@ function calculateAnalysisKPIs() {
     if (filteredTimelineData.length === 0) return;
 
     // Kiểm tra tính sẵn sàng của cột thời gian
-    const validTimeCount = filteredTimelineData.filter(r => r.timestamp !== null).length;
-    if (validTimeCount === 0) {
+    if (!filteredTimelineData.some(r => r.timestamp !== null)) {
         analysisData.noTimestamp = true;
     }
 
     // Gom nhóm theo DUT (Serial Number đối với hàng có seri, hoặc từng dòng độc lập với hàng không seri)
     const snGroups = new Map();
-    filteredTimelineData.forEach(row => {
+    let step = 0;
+    for (const row of filteredTimelineData) {
+        if (++step % 4096 === 0) yield;
         const key = row.isNoSeri ? `UNIT_${row.cleanSN}_${row.timestamp ? row.timestamp.getTime() : Math.random()}` : row.cleanSN;
-        if (!snGroups.has(key)) {
-            snGroups.set(key, []);
-        }
-        snGroups.get(key).push(row);
-    });
+        const previous = snGroups.get(key);
+        if (!previous) snGroups.set(key, row);
+        else if (Array.isArray(previous)) previous.push(row);
+        else snGroups.set(key, [previous, row]);
+    }
 
     const gapMs = currentGapThreshold * 60 * 1000;
     const eventsList = [];
     const errorMap = new Map(); // errKey -> count
 
-    snGroups.forEach((records, cleanSN) => {
+    for (const [cleanSN, records] of snGroups) {
+        if (++step % 4096 === 0) yield;
+        if (!Array.isArray(records)) {
+            eventsList.push({ sn: records.displayID || cleanSN, rawSN: records.displayID || records.rawSN,
+                records: [records], firstRun: records, lastRun: records });
+            continue;
+        }
         records.sort((a, b) => (a.timestamp ? a.timestamp.getTime() : 0) - (b.timestamp ? b.timestamp.getTime() : 0));
 
         let currentEvent = null;
@@ -9969,7 +9841,7 @@ function calculateAnalysisKPIs() {
         if (currentEvent) {
             eventsList.push(currentEvent);
         }
-    });
+    }
 
     analysisData.uniqueUnitsCount = eventsList.length;
     analysisData.events = eventsList;
@@ -9977,7 +9849,8 @@ function calculateAnalysisKPIs() {
     let fpyPassCount = 0;
     let finalPassCount = 0;
 
-    eventsList.forEach(ev => {
+    for (const ev of eventsList) {
+        if (++step % 4096 === 0) yield;
         const isFirstPass = isRecordPass(ev.firstRun);
         const isLastPass = isRecordPass(ev.lastRun);
 
@@ -10009,7 +9882,7 @@ function calculateAnalysisKPIs() {
                 });
             }
         }
-    });
+    }
 
     if (analysisData.uniqueUnitsCount > 0) {
         analysisData.fpy = (fpyPassCount / analysisData.uniqueUnitsCount) * 100;
@@ -10043,8 +9916,69 @@ function calculateAnalysisKPIs() {
 /**
  * Tính toán Ma Trận Đa Lượt Đo (Multi-Run Quality Matrix)
  */
+class MatrixResult {
+    constructor(record, count) { this._record = record; this.count = count; }
+    get pass() { return isRecordPass(this._record); }
+    get rawErrors() { return activeErrors(this._record.errors); }
+    get errors() { return this.rawErrors.map(getMappedName); }
+    get timestamp() { return this._record.timestamp ? this._record.timestamp.toLocaleString() : '—'; }
+    get stationName() { return this._record.stationName; }
+    get modelName() { return this._record.modelName; }
+    get fileName() { return this._record.fileName; }
+    get recordId() { return this._record.id; }
+    get metrics() { return this._record.metrics || {}; }
+}
+
+class MatrixRow {
+    constructor(ev, runOrder, mode) {
+        this._event = ev;
+        this._runOrder = runOrder;
+        this.finalVerdict = isRecordPass(mode === 'FIRST' ? ev.firstRun : ev.lastRun);
+        this.hasFail = false;
+        this.hasChanged = false;
+        const records = ev.records;
+        if (records[0].fileId === records[records.length - 1].fileId &&
+            (records.length === 1 || records.every(r => r.fileId === records[0].fileId))) {
+            const rec = mode === 'FIRST' ? records[0] : records[records.length - 1];
+            this.hasFail = runOrder.has(rec.fileId) && (!isRecordPass(rec) || rec.errors.some(isErrorVisible));
+            return;
+        }
+        let last = null;
+        for (const result of Object.values(this.runResults)) {
+            const pass = result.pass;
+            if (!pass || result.rawErrors.length) this.hasFail = true;
+            if (last !== null && last !== pass) this.hasChanged = true;
+            last = pass;
+        }
+    }
+    get sn() { return this._event.sn; }
+    get rawSN() { return this._event.rawSN || this._event.sn; }
+    get totalScans() { return this._event.records.length; }
+    get _searchKey() { return this._event.firstRun.isNoSeri ? getAlphaNum(this.sn) : this._event.firstRun.cleanSN; }
+    get runResults() {
+        const byRun = new Map();
+        for (const rec of this._event.records) {
+            const order = this._runOrder.get(rec.fileId);
+            if (order === undefined) continue;
+            const entry = byRun.get(order);
+            if (!entry) byRun.set(order, new MatrixResult(rec, 1));
+            else { entry.count++; if (this._runOrder.mode !== 'FIRST') entry._record = rec; }
+        }
+        const result = {};
+        for (const order of Array.from(byRun.keys()).sort((a, b) => a - b)) {
+            const cell = byRun.get(order);
+            result[cell._record.fileId] = cell;
+        }
+        return result;
+    }
+}
+
 function calculateMatrixData() {
+    finishSteps(matrixSteps());
+}
+function* matrixSteps() {
     matrixData = {
+        _mode: matrixEvalMode,
         runs: [],
         rows: []
     };
@@ -10077,75 +10011,33 @@ function calculateMatrixData() {
 
     const unitMap = new Map();
     const runOrder = new Map(matrixData.runs.map((run, i) => [run.id, i]));
+    runOrder.mode = matrixEvalMode;
 
-    analysisData.events.forEach(ev => {
-        const sn = ev.sn;
-        const rawSN = ev.rawSN || sn;
-        const overallRun = matrixEvalMode === 'FIRST' ? ev.firstRun : ev.lastRun;
-
-        const row = {
-            sn: sn,
-            rawSN: rawSN,
-            finalVerdict: isRecordPass(overallRun),
-            totalScans: ev.records.length,
-            hasFail: false,
-            hasChanged: false,
-            runResults: {}
-        };
-
-        let lastVerdict = null;
-
-        // Chỉ lưu các lượt có dữ liệu, theo đúng thứ tự cột của ma trận.
-        const byRun = new Map();
-        for (const rec of ev.records) {
-            const order = runOrder.get(rec.fileId);
-            if (order === undefined) continue;
-            const entry = byRun.get(order);
-            if (!entry) byRun.set(order, { targetRunRec: rec, count: 1 });
-            else {
-                entry.count++;
-                if (matrixEvalMode !== 'FIRST') entry.targetRunRec = rec;
-            }
-        }
-        for (const order of Array.from(byRun.keys()).sort((a, b) => a - b)) {
-            const run = matrixData.runs[order];
-            const { targetRunRec, count } = byRun.get(order);
-            const pass = isRecordPass(targetRunRec);
-            const activeErrs = activeErrors(targetRunRec.errors);
-
-            if (!pass || activeErrs.length > 0) {
-                row.hasFail = true;
-            }
-
-            if (lastVerdict !== null && lastVerdict !== pass) {
-                row.hasChanged = true;
-            }
-            lastVerdict = pass;
-
-            row.runResults[run.id] = {
-                pass: pass,
-                errors: activeErrs.map(e => getMappedName(e)),
-                rawErrors: activeErrs,
-                count: count,
-                timestamp: targetRunRec.timestamp ? targetRunRec.timestamp.toLocaleString() : '—',
-                stationName: targetRunRec.stationName,
-                modelName: targetRunRec.modelName || run.modelName,
-                fileName: targetRunRec.fileName,
-                recordId: targetRunRec.id,
-                metrics: targetRunRec.metrics || {}
-            };
-        }
-
-        unitMap.set(sn, row);
-    });
-
-    matrixData.rows = Array.from(unitMap.values());
+    let step = 0;
+    for (const ev of analysisData.events) {
+        if (++step % 4096 === 0) yield;
+        unitMap.set(ev.sn, ev);
+    }
+    matrixData.rows = new Array(unitMap.size);
+    matrixData._summary = { fail: 0, changed: 0, retest: 0 };
+    step = 0;
+    for (const ev of unitMap.values()) {
+        if (step % 4096 === 0) yield;
+        const row = new MatrixRow(ev, runOrder, matrixEvalMode);
+        matrixData.rows[step++] = row;
+        matrixData._summary.fail += Number(row.hasFail);
+        matrixData._summary.changed += Number(row.hasChanged);
+        matrixData._summary.retest += Number(row.totalScans > matrixData.runs.length);
+    }
 }
 
 /**
  * Tính toán Ma Trận Tương Quan Lỗi Chéo (Defect Co-occurrence Matrix)
  */
 function calculateCorrelationData() {
+    finishSteps(correlationSteps());
+}
+function* correlationSteps() {
     correlationData = {
         tasks: [],
         matrix: [],
@@ -10156,10 +10048,13 @@ function calculateCorrelationData() {
 
     // Lấy danh sách các task lỗi xuất hiện nhiều nhất (Top 10 task lỗi)
     const taskSet = new Set();
-    analysisData.events.forEach(ev => {
+    let step = 0;
+    for (const ev of analysisData.events) {
+        if (++step % 4096 === 0) yield;
+        if (!ev.lastRun.errors.length) continue;
         const errs = activeErrors(ev.lastRun.errors);
         errs.forEach(e => taskSet.add(e));
-    });
+    }
 
     const tasks = Array.from(taskSet).slice(0, 12);
     if (tasks.length === 0) return;
@@ -10169,7 +10064,9 @@ function calculateCorrelationData() {
     const matrix = Array.from({ length: n }, () => new Array(n).fill(0));
     const comboMap = new Map();
 
-    analysisData.events.forEach(ev => {
+    for (const ev of analysisData.events) {
+        if (++step % 4096 === 0) yield;
+        if (!ev.lastRun.errors.length) continue;
         const errs = activeErrors(ev.lastRun.errors);
         if (errs.length > 0) {
             // Đếm cho ma trận N x N
@@ -10189,7 +10086,7 @@ function calculateCorrelationData() {
                 comboMap.set(comboKey, (comboMap.get(comboKey) || 0) + 1);
             }
         }
-    });
+    }
 
     correlationData.matrix = matrix;
 
@@ -10209,6 +10106,9 @@ function calculateCorrelationData() {
  * Tính toán Phân Tích Ca Kíp & Dữ Liệu Sản Lượng Theo Giờ (Shift & Hourly Analytics)
  */
 function calculateShiftData() {
+    finishSteps(shiftSteps());
+}
+function* shiftSteps() {
     // 1. Cấu hình Ca Sản Xuất động từ CFG
     const mode = CFG.SHIFT_MODE || '3_SHIFTS';
     let shiftList = [];
@@ -10237,11 +10137,23 @@ function calculateShiftData() {
     // 2. Thống kê theo từng mốc thời gian giờ thực tế (Hourly Buckets)
     const hourlyMap = new Map(); // key: 'YYYY-MM-DD HH:00' -> { hourLabel, pass, fail, total, yieldRate }
 
-    filteredTimelineData.forEach(r => {
-        if (!r.timestamp) return;
-        const h = r.timestamp.getHours();
-        const dateStr = toLocalDateStr(r.timestamp);
-        const hourKey = `${dateStr} ${String(h).padStart(2, '0')}:00`;
+    let step = 0;
+    let lastHour = NaN, cachedHourKey, cachedDateStr, cachedHour, cachedShift;
+    for (const r of filteredTimelineData) {
+        if (++step % 4096 === 0) yield;
+        if (!r.timestamp) continue;
+        // Quarter hours: some time zones are 30 or 45 minutes off, so a UTC hour is not a local hour there.
+        const hour = Math.floor(r.timestamp.getTime() / 900000);
+        if (lastHour !== hour) {
+            lastHour = hour;
+            cachedHour = r.timestamp.getHours();
+            cachedDateStr = toLocalDateStr(r.timestamp);
+            cachedHourKey = `${cachedDateStr} ${String(cachedHour).padStart(2, '0')}:00`;
+            cachedShift = shiftList.find(s => s.start < s.end ? cachedHour >= s.start && cachedHour < s.end : cachedHour >= s.start || cachedHour < s.end) || shiftList[0];
+        }
+        const h = cachedHour;
+        const dateStr = cachedDateStr;
+        const hourKey = cachedHourKey;
 
         if (!hourlyMap.has(hourKey)) {
             hourlyMap.set(hourKey, {
@@ -10263,17 +10175,7 @@ function calculateShiftData() {
         else hObj.fail++;
 
         // Xác định ca
-        let matchedShift = null;
-        for (const s of shiftList) {
-            if (s.start < s.end) {
-                if (h >= s.start && h < s.end) { matchedShift = s; break; }
-            } else {
-                // Ca vắt qua nửa đêm (VD: 22:00 -> 06:00)
-                if (h >= s.start || h < s.end) { matchedShift = s; break; }
-            }
-        }
-
-        if (!matchedShift && shiftList.length > 0) matchedShift = shiftList[0];
+        const matchedShift = cachedShift;
 
         if (matchedShift) {
             matchedShift.total++;
@@ -10288,7 +10190,7 @@ function calculateShiftData() {
                 });
             }
         }
-    });
+    }
 
     // 3. Tính toán FPY và Top lỗi cho từng ca
     shiftList.forEach(s => {
@@ -10315,6 +10217,9 @@ function calculateShiftData() {
  * Bóc tách lỗi NG chi tiết và lọc theo 1 lỗi cụ thể
  */
 function calculateProductionTimelineData() {
+    finishSteps(productionTimelineSteps());
+}
+function* productionTimelineSteps() {
     const interval = currentProductionInterval || '60_MIN';
     const defectFilter = currentProductionDefectFilter || 'ALL';
 
@@ -10340,10 +10245,15 @@ function calculateProductionTimelineData() {
     const bucketMap = new Map();
     const shiftList = shiftData.shifts || [];
 
-    filteredTimelineData.forEach(r => {
-        if (!r.timestamp) return;
+    let step = 0;
+    let lastMinute = NaN, lastMeta;
+    for (const r of filteredTimelineData) {
+        if (++step % 4096 === 0) yield;
+        if (!r.timestamp) continue;
 
-        const bucketMeta = getTimelineBucketMeta(r.timestamp, interval, shiftList);
+        const minute = Math.floor(r.timestamp.getTime() / 60000);
+        const bucketMeta = minute === lastMinute ? lastMeta : getTimelineBucketMeta(r.timestamp, interval, shiftList);
+        lastMinute = minute; lastMeta = bucketMeta;
         if (!bucketMap.has(bucketMeta.key)) {
             bucketMap.set(bucketMeta.key, {
                 key: bucketMeta.key,
@@ -10384,7 +10294,7 @@ function calculateProductionTimelineData() {
                 bucket.selectedDefectCount++;
             }
         }
-    });
+    }
 
     // Chuyển Map thành mảng và sắp xếp thời gian tăng dần
     const bucketsArr = Array.from(bucketMap.values());
@@ -10561,6 +10471,9 @@ function getTimelineBucketMeta(ts, interval, shiftList) {
  * Tính toán So Sánh Năng Lực Trạm Đo & Model
  */
 function calculateBenchmarkData() {
+    finishSteps(benchmarkSteps());
+}
+function* benchmarkSteps() {
     benchmarkData = {
         stations: [],
         models: []
@@ -10570,23 +10483,33 @@ function calculateBenchmarkData() {
 
     // 1. Phân nhóm theo trạm đo
     const stMap = new Map();
-    filteredTimelineData.forEach(r => {
+    const mdMap = new Map();
+    let step = 0;
+    for (const r of filteredTimelineData) {
+        if (++step % 4096 === 0) yield;
         const st = r.stationName || 'Station_Unknown';
         if (!stMap.has(st)) {
             stMap.set(st, { stationName: st, total: 0, pass: 0, fail: 0, passRate: 0, errorMap: new Map() });
         }
         const obj = stMap.get(st);
+        const md = r.modelName || 'UNKNOWN_MODEL';
+        if (!mdMap.has(md)) mdMap.set(md, { modelName: md, total: 0, pass: 0, fail: 0, passRate: 0, errorMap: new Map() });
+        const model = mdMap.get(md);
         obj.total++;
+        model.total++;
         if (isRecordPass(r)) {
             obj.pass++;
+            model.pass++;
         } else {
             obj.fail++;
+            model.fail++;
             activeErrors(r.errors).forEach(e => {
                 const name = getMappedName(e);
                 obj.errorMap.set(name, (obj.errorMap.get(name) || 0) + 1);
+                model.errorMap.set(name, (model.errorMap.get(name) || 0) + 1);
             });
         }
-    });
+    }
 
     stMap.forEach(obj => {
         obj.passRate = obj.total > 0 ? (obj.pass / obj.total) * 100 : 0;
@@ -10598,25 +10521,6 @@ function calculateBenchmarkData() {
     });
 
     // 2. Phân nhóm theo Model
-    const mdMap = new Map();
-    filteredTimelineData.forEach(r => {
-        const md = r.modelName || 'UNKNOWN_MODEL';
-        if (!mdMap.has(md)) {
-            mdMap.set(md, { modelName: md, total: 0, pass: 0, fail: 0, passRate: 0, errorMap: new Map() });
-        }
-        const obj = mdMap.get(md);
-        obj.total++;
-        if (isRecordPass(r)) {
-            obj.pass++;
-        } else {
-            obj.fail++;
-            activeErrors(r.errors).forEach(e => {
-                const name = getMappedName(e);
-                obj.errorMap.set(name, (obj.errorMap.get(name) || 0) + 1);
-            });
-        }
-    });
-
     mdMap.forEach(obj => {
         obj.passRate = obj.total > 0 ? (obj.pass / obj.total) * 100 : 0;
         const errArr = [];
@@ -10636,27 +10540,41 @@ function calculateParametricCpkStats() {
 }
 
 function* parametricSteps() {
-    parametricAnalysisMap.clear();
+    parametricAnalysisMap = new Map();
 
-    const passed = filteredTimelineData.map(isRecordPass);
+    const passed = new Uint8Array(filteredTimelineData.length);
+    for (let i = 0; i < passed.length; i++) {
+        if (i % 4096 === 0) yield;
+        passed[i] = isRecordPass(filteredTimelineData[i]);
+    }
+    const allBuffer = new Float64Array(passed.length);
+    const passBuffer = new Float64Array(passed.length);
+    const recordPositions = new Uint32Array(passed.length);
     for (const [metricKey, mMeta] of allKnownMetrics) {
         yield;
-        const allValues = [];
-        const passValues = [];
-        const recordsWithVal = [];
+        let count = 0, passCount = 0;
+        let lastColumns, column;
 
-        filteredTimelineData.forEach((r, i) => {
-            if (r.metrics && r.metrics[metricKey] && r.metrics[metricKey].value !== null && !isNaN(r.metrics[metricKey].value)) {
-                const val = r.metrics[metricKey].value;
-                allValues.push(val);
+        for (let i = 0; i < filteredTimelineData.length; i++) {
+            if (i % 4096 === 0) yield;
+            const r = filteredTimelineData[i];
+            let val;
+            if (r._columns) {
+                if (lastColumns !== r._columns) { lastColumns = r._columns; column = lastColumns.get(metricKey); }
+                val = column ? column.values[r._row] : undefined;
+            } else val = metricValue(r, metricKey);
+            if (val !== undefined && val !== null && !isNaN(val)) {
+                allBuffer[count] = val;
+                recordPositions[count++] = i;
                 if (passed[i]) {
-                    passValues.push(val);
+                    passBuffer[passCount++] = val;
                 }
-                recordsWithVal.push(r);
             }
-        });
+        }
 
-        if (allValues.length === 0) continue;
+        if (count === 0) continue;
+        const allValues = allBuffer.subarray(0, count);
+        const passValues = passBuffer.subarray(0, passCount);
 
         // Chọn tập giá trị theo bộ lọc dữ liệu Cpk (Mặc định: 'PASS_ONLY' chuẩn SPC để đánh giá đúng năng lực biến thiên tự nhiên)
         const filterMode = CFG.CPK_DATA_FILTER || 'PASS_ONLY';
@@ -10695,7 +10613,9 @@ function* parametricSteps() {
             const range = (usl !== null && lsl !== null) ? (usl - lsl) : ((usl || lsl || 10) * 0.2);
             const margin = range * (CFG.NEAR_FAIL_MARGIN_PCT / 100);
 
-            recordsWithVal.forEach((r, i) => {
+            for (let i = 0; i < count; i++) {
+                if (i % 4096 === 0) yield;
+                const r = filteredTimelineData[recordPositions[i]];
                 const val = allValues[i];
                 let isNear = false;
                 let nearLimit = '';
@@ -10719,7 +10639,7 @@ function* parametricSteps() {
                         timestamp: r.timestamp
                     });
                 }
-            });
+            }
         }
 
         const hist = computeHistogram(selectedValues, CFG.HISTOGRAM_BINS_COUNT || 16, mMeta.minLimit, mMeta.maxLimit);
@@ -10760,6 +10680,18 @@ function* parametricSteps() {
 /* ── Module: 07-ui-common.js ── */
 /* ════════════ QUẢN LÝ GIAO DIỆN CHUNG, THEME, ÂM THANH & XUẤT BÁO CÁO V2 PRO ════════════ */
 
+// One icon set for every screen: 24 px grid, 1.8 px line, takes the text colour. Decorative, so name the button.
+const ICON_PATHS = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', download: '<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>', upload: '<path d="M12 16V5m-5 5 5-5 5 5M5 20h14"/>',
+    folder: '<path d="M3 6h6l2 2h10v11H3z"/>', file: '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>', add: '<path d="M12 5v14M5 12h14"/>', close: '<path d="m6 6 12 12M18 6 6 18"/>', check: '<path d="m5 13 4 4L19 7"/>',
+    alert: '<path d="M12 4 2.5 20h19zM12 10v4m0 3h.01"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash: '<path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/>', copy: '<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
+    print: '<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/>', camera: '<path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>', lock: '<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/>', unlock: '<path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 7.5-2"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2 6m2-10v4h-4"/>', filter: '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', more: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>', next: '<path d="m9 5 7 7-7 7"/>', back: '<path d="m15 5-7 7 7 7"/>', down: '<path d="m5 9 7 7 7-7"/>',
+};
+function icon(name) {
+    return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
+}
+
 let currentTab = 'scan'; // 'scan' | 'audit' | 'analysis' | 'parametric' | 'files'
 
 function switchTab(tabId) {
@@ -10798,12 +10730,14 @@ function switchTab(tabId) {
         activePane.classList.add('active');
     }
 
-    renderAllViews();
+    const result = renderAllViews();
     if (tabId === 'scan' || tabId === 'audit') focusActiveScanInput();
+    return result;
 }
 
 // Tab ẩn sẽ lấy dữ liệu mới nhất khi người dùng chuyển sang tab đó.
 function renderAllViews() {
+    if (calculationPromise) return calculationPromise;
     const tabId = currentTab;
     if (tabId === 'scan') {
         renderScanStatsOverview();
@@ -10834,6 +10768,21 @@ function renderTablePager(pager, total, size, page, handler) {
                     `<option value="${i}" ${i === page ? 'selected' : ''}>${i * size + 1}–${Math.min((i + 1) * size, total)}</option>`
                 ).join('')}
             </select>
+            <button class="btn btn-sm btn-outline" onclick="${handler}(${page + 1})" ${page === pages - 1 ? 'disabled' : ''}>▶</button>`;
+    }
+    return page;
+}
+
+// Keep the exported report's existing pager source unchanged. Live large lists use
+// a direct page number: all pages remain reachable without thousands of options.
+function renderLiveTablePager(pager, total, size, page, handler) {
+    const pages = Math.ceil(total / size);
+    if (pages <= 100) return renderTablePager(pager, total, size, page, handler);
+    page = Math.max(0, Math.min(page, pages - 1));
+    if (pager) {
+        pager.hidden = false;
+        pager.innerHTML = `<button class="btn btn-sm btn-outline" onclick="${handler}(${page - 1})" ${page === 0 ? 'disabled' : ''}>◀</button>
+            <input class="settings-input" type="number" min="1" max="${pages}" value="${page + 1}" aria-label="Page" onchange="${handler}(Number(this.value) - 1)"> / ${pages}
             <button class="btn btn-sm btn-outline" onclick="${handler}(${page + 1})" ${page === pages - 1 ? 'disabled' : ''}>▶</button>`;
     }
     return page;
@@ -11077,7 +11026,7 @@ function toggleAudioMute() {
     audioMuted = !audioMuted;
     try { localStorage.setItem(LS.MUTED, audioMuted); } catch(e) {}
     const btn = document.getElementById('audio-toggle-btn');
-    if (btn) btn.innerText = audioMuted ? '🔇' : '🔊';
+    if (btn) btn.setAttribute('aria-pressed', String(audioMuted));
     showToast(audioMuted ? _t('🔇 Đã tắt âm thanh') : _t('🔊 Đã bật âm thanh'), 'info');
 }
 
@@ -11495,6 +11444,7 @@ function initTactileAcousticRipple() {
 let lastScannedRecord = null;
 let lastScannedMatchInfo = null;
 let currentScannedSerialsSet = new Set(); // Set of scanned cleanSNs in current session
+let displayedScanVerdict = null; // Presentation state, including history selections, for language changes.
 
 function onScanInputKeydown(e) {
     if (e.key === 'Enter') {
@@ -11583,6 +11533,7 @@ function triggerQuickSampleScan(type) {
 }
 
 function handleScanBarcode(rawBarcode) {
+    if (calculationPromise) return calculationPromise.then(() => handleScanBarcode(rawBarcode));
     const processed = typeof preprocessRawScan === 'function' ? preprocessRawScan(rawBarcode) : String(rawBarcode || '').trim();
     const cleanScan = getAlphaNum(processed);
     if (!cleanScan || cleanScan.length < CFG.MIN_SCAN_LEN) {
@@ -11677,83 +11628,48 @@ function renderVerdictCard(status, rawScan, record, matchInfo) {
 
     if (!band || !mark || !title) return;
 
-    band.className = 'verdict-band';
-    void band.offsetWidth; // Trigger DOM reflow để làm mới animation dứt khoát
-    detailDrawer.innerHTML = '';
-
+    displayedScanVerdict = { status, rawScan, record, matchInfo, lang: QIT.i18n.getLang() };
+    const duplicate = status.endsWith('_DUP');
+    const failed = status === 'FAIL' || status === 'FAIL_DUP';
+    const found = !!record;
+    const outcome = duplicate ? 'duplicate' : failed ? 'fail' : status === 'PASS' ? 'pass' : status === 'NOT_FOUND' ? 'notfound' : 'idle';
+    band.className = 'verdict-band verdict-' + outcome;
+    const shapes = {
+        pass: '<circle cx="24" cy="24" r="21"/><path d="m13 24 7 7 15-16"/>',
+        fail: '<path d="M15 3h18l12 12v18L33 45H15L3 33V15z"/><path d="m16 16 16 16m0-16L16 32"/>',
+        notfound: '<path d="M24 3 46 43H2z"/><path d="M24 16v12m0 7h.01"/>',
+        duplicate: '<rect x="4" y="4" width="29" height="29" rx="2"/><rect x="15" y="15" width="29" height="29" rx="2"/>'
+    };
+    mark.style.display = outcome === 'idle' ? 'none' : 'flex';
+    mark.className = 'vb-mark';
+    mark.innerHTML = shapes[outcome] ? '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">' + shapes[outcome] + '</svg>' : '';
+    title.removeAttribute('data-i18n');
+    sub.removeAttribute('data-i18n');
+    title.textContent = _t('verdict.' + outcome);
+    sub.innerHTML = outcome === 'idle' ? _t('scan.instructions') :         '<div class="verdict-serial"><span>' + _t('scan.serial') + '</span><strong>' + escapeHtml(record ? (record.serialNo || record.displayID) : rawScan) + '</strong></div>' +
+        (record ? '<div class="verdict-context">' + escapeHtml(record.modelName || record.displayID) + ' · ' + escapeHtml(record.stationName || '') + '</div>' + (duplicate ? '<div class="duplicate-result">' + _t('scan.testResult') + ': <strong class="' + (failed ? 'result-fail' : 'result-pass') + '">' + _t(failed ? 'verdict.fail' : 'verdict.pass') + '</strong></div>' : '') : '<p class="verdict-context">' + _t('scan.notFoundHelp') + '</p>');
     const allRuns = (matchInfo && matchInfo.allRecords) ? matchInfo.allRecords : (record ? findAllRecordsForDUT(record) : []);
     const runCount = allRuns.length || 1;
-    const tierBadge = (matchInfo && matchInfo.tierName)
-        ? `<span class="meta-chip meta-chip-cyan">${escapeHtml(matchInfo.tierName)}</span>`
-        : '';
-    const retestBadge = runCount > 1
-        ? `<span class="meta-chip meta-chip-warn">${_t('🔄 Đo {0} lượt (Retest ×{1})', runCount, runCount - 1)}</span>`
-        : `<span class="meta-chip">${_t('Lần đo thứ 1 (First Run)')}</span>`;
-
-    if (status === 'PASS' || status === 'PASS_DUP') {
-        band.classList.add('verdict-pass', 'verdict-glow');
-        mark.style.display = 'flex';
-        mark.className = 'vb-mark vb-mark-pop';
-        mark.innerHTML = '✓';
-        title.innerHTML = _t('PASS · ĐẠT CHUẨN') + (status === 'PASS_DUP' ? ` <span class="badge-dup">${_t('⚠️ QUÉT LẶP')}</span>` : '');
-        sub.innerHTML = `
-            <div class="verdict-meta-grid">
-                <div><span class="vm-lbl">${_t('MÃ ĐỊNH DANH (DUT):')}</span> <strong class="vm-mono">${escapeHtml(record ? record.displayID : rawScan)}</strong></div>
-                <div><span class="vm-lbl">MODEL / SERIAL:</span> <strong class="vm-mono">${escapeHtml(record ? (record.modelName || '—') : '—')}</strong> · <strong class="vm-mono" style="color:var(--accent-cyan);">${escapeHtml(record ? (record.serialNo || '—') : '—')}</strong></div>
-                <div><span class="vm-lbl">${_t('TRẠM ĐO & GIỜ ĐO:')}</span> <strong style="color:var(--accent-blue);">${escapeHtml(record ? record.stationName : '—')}</strong> · <span class="vm-mono">${record && record.timestamp ? record.timestamp.toLocaleString('vi-VN', { hour12: false }) : '—'}</span></div>
-            </div>
-        `;
-        detailDrawer.innerHTML = `
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center;">
-                <span class="badge-pill badge-pass">${_t('✓ Đạt 100% bài kiểm tra Klippel QC')}</span>
-                ${tierBadge}
-                ${retestBadge}
-                ${record && record.userName ? `<span class="meta-chip">👤 OP: ${escapeHtml(record.userName)}</span>` : ''}
-            </div>
-        `;
-    } else if (status === 'FAIL' || status === 'FAIL_DUP') {
-        band.classList.add('verdict-fail', 'verdict-shake');
-        mark.style.display = 'flex';
-        mark.className = 'vb-mark vb-mark-pop';
-        mark.innerHTML = '✕';
-        title.innerHTML = _t('FAIL · SẢN PHẨM LỖI') + (status === 'FAIL_DUP' ? ` <span class="badge-dup">${_t('⚠️ QUÉT LẶP')}</span>` : '');
-        sub.innerHTML = `
-            <div class="verdict-meta-grid">
-                <div><span class="vm-lbl">${_t('MÃ ĐỊNH DANH (DUT):')}</span> <strong class="vm-mono">${escapeHtml(record ? record.displayID : rawScan)}</strong></div>
-                <div><span class="vm-lbl">MODEL / SERIAL:</span> <strong class="vm-mono">${escapeHtml(record ? (record.modelName || '—') : '—')}</strong> · <strong class="vm-mono" style="color:#fca5a5;">${escapeHtml(record ? (record.serialNo || '—') : '—')}</strong></div>
-                <div><span class="vm-lbl">${_t('TRẠM ĐO & GIỜ ĐO:')}</span> <strong style="color:var(--accent-blue);">${escapeHtml(record ? record.stationName : '—')}</strong> · <span class="vm-mono">${record && record.timestamp ? record.timestamp.toLocaleString('vi-VN', { hour12: false }) : '—'}</span></div>
-            </div>
-        `;
-
-        let errBadges = '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; align-items:center;">';
-        const actErrs = record ? activeErrors(record.errors) : [];
-        if (actErrs.length > 0) {
-            actErrs.forEach(err => {
-                errBadges += `<span class="badge-pill badge-fail">✕ ${_t('LỖI:')} ${escapeHtml(getMappedName(err))} <small style="opacity:0.8;">(${escapeHtml(err)})</small></span>`;
-            });
-        } else {
-            errBadges += `<span class="badge-pill badge-fail">✕ Verdict Overall FAIL</span>`;
-        }
-        errBadges += `${tierBadge} ${retestBadge}</div>`;
-        detailDrawer.innerHTML = errBadges;
-    } else if (status === 'NOT_FOUND') {
-        band.classList.add('verdict-notfound');
-        mark.style.display = 'flex';
-        mark.innerHTML = '?';
-        title.innerHTML = _t('KHÔNG TÌM THẤY DỮ LIỆU');
-        sub.innerHTML = `
-            <div class="verdict-meta-grid">
-                <div><span class="vm-lbl">${_t('CHUỖI QUÉT THÔ:')}</span> <strong class="vm-mono">${escapeHtml(rawScan)}</strong></div>
-                <div><span class="vm-lbl">${_t('CHUỖI CHUẨN HÓA:')}</span> <strong class="vm-mono">${escapeHtml(getAlphaNum(rawScan))}</strong></div>
-                <div><span class="vm-lbl">${_t('TRẠNG THÁI KHO LOG:')}</span> <span>${loadedFilesMap.size > 0 ? _t('Đã tra cứu trên {0} DUT nhưng không có bản ghi khớp', dictLookupClean.size.toLocaleString()) : _t('Chưa nạp tệp nhật ký Klippel nào vào hệ thống')}</span></div>
-            </div>
-        `;
-    } else {
-        band.classList.add('verdict-idle');
-        mark.style.display = 'none';
-        title.innerHTML = _t('CHỜ QUÉT…');
-        sub.innerHTML = _t('Thẻ phán định sẽ hiển thị ngay khi nhận được serial từ đầu đọc.');
-    }
+    const errors = failed && record ? activeErrors(record.errors || []) : [];
+    // Presentation only: retain the log verdict, show every out-of-limit measurement.
+    const outside = failed ? Object.entries(record.metrics || {}).filter(([,m]) =>
+        (m.minLimit !== null && Number.isFinite(m.minLimit) && m.value < m.minLimit) ||
+        (m.maxLimit !== null && Number.isFinite(m.maxLimit) && m.value > m.maxLimit)) : [];
+    detailDrawer.innerHTML = failed ? '<div class="failure-summary"><h3><span class="failure-heading-label">' + _t('scan.failedTest') + '</span>' + escapeHtml(errors.map(getMappedName).join(' · ') || _t('scan.overallFail')) + '</h3>' +
+        (outside.length ? outside.map(([key,m]) => {
+            const high = m.maxLimit !== null && Number.isFinite(m.maxLimit) && m.value > m.maxLimit;
+            const limit = high ? m.maxLimit : m.minLimit;
+            const unit = m.unit === 'Ohm' ? 'Ω' : (m.unit || '');
+            const fmt = n => Number(n.toFixed(4)).toString();
+            return '<div class="failure-measure"><div><span>' + _t('scan.measured') + ' · ' + escapeHtml(m.name || key) + '</span><strong class="failure-value">' + fmt(m.value) + ' ' + escapeHtml(unit) + '</strong></div><div class="failure-limit">' + _t(high ? 'scan.upperLimit' : 'scan.lowerLimit') + '<strong>' + fmt(limit) + ' ' + escapeHtml(unit) + '</strong></div><div class="failure-delta">' + _t(high ? 'scan.above' : 'scan.below') + '<strong>' + fmt(Math.abs(m.value-limit)) + ' ' + escapeHtml(unit) + '</strong></div>' + renderFailureScale(m) + '</div>';
+        }).join('') : '<p>' + _t('scan.noFailedMetric') + '</p>') + '</div>' : '';
+    const matchDetails = document.getElementById('scan-match-details');
+    if (matchDetails) matchDetails.innerHTML = '<div class="match-meta">' +
+        (matchInfo ? '<span>' + escapeHtml(matchInfo.tierName || matchInfo.matchType || '') + '</span>' : '') +
+        (found ? '<span>' + _t('scan.runCount', runCount) + '</span>' : '') +
+        '<span>' + _t('scan.raw') + ': ' + escapeHtml(rawScan || '—') + '</span><span>' + _t('scan.normalized') + ': ' + escapeHtml(getAlphaNum(rawScan || '')) + '</span>' +
+        (record && record.userName ? '<span>OP: ' + escapeHtml(record.userName) + '</span>' : '') +
+        (record && record.timestamp ? '<span>' + escapeHtml(record.timestamp.toLocaleString()) + '</span>' : '') + '</div>';
 
     // Cập nhật Dải 6 Thẻ Thông Số Đo Vật Lý (Parametric Snapshot Band)
     if (snapshotContainer) {
@@ -11764,6 +11680,45 @@ function renderVerdictCard(status, rawScan, record, matchInfo) {
     if (inspectorContainer) {
         renderDUTDeepInspector(inspectorContainer, record, allRuns, rawScan, status);
     }
+}
+
+// Presentation only. Keep the tolerance legible; mark a scale break for distant outliers.
+function renderFailureScale(m) {
+    const hasMin = Number.isFinite(m.minLimit), hasMax = Number.isFinite(m.maxLimit);
+    const both = hasMin && hasMax;
+    const span = both && m.maxLimit > m.minLimit ? m.maxLimit - m.minLimit : Math.max(Math.abs(hasMin ? m.minLimit : m.maxLimit) * .2, 1);
+    const start = hasMin ? 20 : 0, end = hasMax ? 80 : 100;
+    const anchor = hasMin ? m.minLimit : m.maxLimit;
+    const anchorPos = hasMin ? start : end;
+    const position = anchorPos + ((m.value - anchor) / span) * (both ? end - start : 60);
+    const marker = Math.max(4, Math.min(96, position));
+    const clipped = marker !== position;
+    const unit = m.unit === 'Ohm' ? 'Ω' : (m.unit || '');
+    const fmt = n => Number(n.toFixed(4)).toString() + (unit ? ' ' + unit : '');
+    const low = hasMin ? _t('scan.lowerLimit') + ' ' + fmt(m.minLimit) : _t('scan.noLowerLimit');
+    const high = hasMax ? _t('scan.upperLimit') + ' ' + fmt(m.maxLimit) : _t('scan.noUpperLimit');
+    const description = _t('scan.allowedRange') + ': ' + low + ' · ' + high + '. ' + _t('scan.measured') + ' ' + fmt(m.value) + (clipped ? '. ' + _t('scan.scaleBreak') : '');
+    return '<div class="failure-scale" role="img" aria-label="' + escapeHtml(description) + '"><div class="failure-scale-caption" aria-hidden="true"><span>' + _t('scan.allowedRange') + '</span><span>' + _t(clipped ? 'scan.scaleBreak' : 'scan.measured') + '</span></div><div class="failure-scale-track" aria-hidden="true"><span class="failure-scale-zone" style="left:' + start + '%;width:' + (end-start) + '%"></span>' +
+        (hasMin ? '<i class="failure-scale-limit" style="left:' + start + '%"></i>' : '<span class="failure-scale-open scale-open-low">←</span>') +
+        (hasMax ? '<i class="failure-scale-limit" style="left:' + end + '%"></i>' : '<span class="failure-scale-open scale-open-high">→</span>') +
+        (clipped ? '<span class="failure-scale-break" style="left:' + (position < 0 ? 11 : 89) + '%">//</span>' : '') +
+        '<span class="failure-scale-marker" style="left:' + marker + '%">▼</span></div><div class="failure-scale-labels" aria-hidden="true"><span class="' + (hasMin ? 'scale-label-limit' : 'scale-label-open-low') + '" style="left:' + start + '%">' + (hasMin ? fmt(m.minLimit) : '−∞') + '</span><span class="' + (hasMax ? 'scale-label-limit' : 'scale-label-open-high') + '" style="left:' + end + '%">' + (hasMax ? fmt(m.maxLimit) : '+∞') + '</span></div></div>';
+}
+
+function renderScanRecap() {
+    for (const [id, value] of [['total', liveScanSession.totalScans], ['pass', liveScanSession.passScans], ['fail', liveScanSession.failScans]]) {
+        const el = document.getElementById('scan-session-' + id);
+        if (el) el.textContent = value.toLocaleString();
+    }
+    const other = document.getElementById('scan-session-other');
+    if (other) other.textContent = liveScanSession.notFoundScans ? _t('scan.unmatchedCount', liveScanSession.notFoundScans.toLocaleString()) : '';
+    const recent = document.getElementById('scan-recent-items');
+    if (!recent) return;
+    recent.innerHTML = scanHistory.length ? scanHistory.slice(0, 3).map((item, index) => {
+        const outcome = item.isDuplicate ? 'duplicate' : item.status === 'PASS' ? 'pass' : item.status === 'FAIL' ? 'fail' : 'notfound';
+        const failedTest = item.status === 'FAIL' && item.record ? activeErrors(item.record.errors || []).map(getMappedName).join(' · ') || _t('scan.overallFail') : '';
+        return '<button type="button" class="scan-recent-item" onclick="selectScanHistoryItem(' + index + ')"><strong>' + escapeHtml(item.record ? item.record.serialNo || item.record.displayID : item.rawScan) + '</strong><span class="recent-' + outcome + '">' + _t('verdict.' + outcome) + (item.isDuplicate ? ' · ' + _t(item.status === 'FAIL' ? 'verdict.fail' : 'verdict.pass') : '') + '</span>' + (failedTest ? '<span class="recent-failed-test">' + escapeHtml(failedTest) + '</span>' : '') + '</button>';
+    }).join('') : '<p class="scan-recent-empty">' + _t('scan.emptyHistory') + '</p>';
 }
 
 /**
@@ -11923,7 +11878,7 @@ function renderDUTDeepInspector(container, record, allRuns, rawScan, status) {
                                         <td><strong style="color:var(--accent-blue);">${escapeHtml(r.stationName)}</strong></td>
                                         <td style="color:var(--text-muted);">${escapeHtml(r.fileName)}</td>
                                         <td><span class="badge-pill ${p ? 'badge-pass' : 'badge-fail'}">${p ? 'PASS' : 'FAIL'}</span></td>
-                                        <td>${p ? `<span style="color:#10b981;">${_t('Đạt tất cả tiêu chí')}</span>` : `<span style="color:#f87171; font-weight:700;">${escapeHtml(errs || 'Overall FAIL')}</span>`}</td>
+                                        <td>${p ? `<span style="color:var(--status-pass);">${_t('Đạt tất cả tiêu chí')}</span>` : `<span style="color:var(--status-fail-ink); font-weight:700;">${escapeHtml(errs || 'Overall FAIL')}</span>`}</td>
                                     </tr>
                                 `;
                             }).join('')}
@@ -11940,7 +11895,7 @@ function renderDUTDeepInspector(container, record, allRuns, rawScan, status) {
                 <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                     <span style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:var(--accent-cyan); text-transform:uppercase;">${_t('🔬 HỒ SƠ KỸ THUẬT CHI TIẾT DUT')}</span>
                     <span class="meta-chip">${_t('Tệp:')} <strong>${escapeHtml(record.fileName)}</strong></span>
-                    ${record.dbPath ? `<span class="meta-chip" title="${escapeHtml(record.dbPath)}">🗄️ DB: <span style="font-family:var(--font-mono);">${escapeHtml(record.dbPath.length > 55 ? '...' + record.dbPath.slice(-52) : record.dbPath)}</span></span>` : ''}
+                    ${record.dbPath ? `<span class="meta-chip db-path">DB: <span style="font-family:var(--font-mono);">${escapeHtml(record.dbPath)}</span></span>` : ''}
                 </div>
                 <div style="display:flex; gap:6px;">
                     <button class="btn btn-sm btn-secondary" onclick="copyTextSafe('${escapeHtml(record.displayID)}', '${_t('✅ Đã copy mã DUT: {0}', escapeHtml(record.displayID))}')">${_t('📋 Copy Mã DUT')}</button>
@@ -11981,6 +11936,7 @@ function selectScanHistoryItem(index) {
 }
 
 function renderScanHistoryTable() {
+    renderScanRecap();
     const tbody = document.getElementById('scan-history-tbody');
     const countLabel = document.getElementById('scan-history-count-label');
     if (!tbody) return;
@@ -12005,7 +11961,7 @@ function renderScanHistoryTable() {
     }
 
     if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:24px;">${scanHistory.length === 0 ? _t('Chưa có lượt quét nào trong phiên. Hãy quét mã vạch hoặc bấm nút [Quét Thử Mẫu] phía trên.') : _t('Không có lượt quét nào khớp với bộ lọc hiện tại.')}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted); padding:24px;">${scanHistory.length === 0 ? _t('scan.emptyHistory') : _t('Không có lượt quét nào khớp với bộ lọc hiện tại.')}</td></tr>`;
         return;
     }
 
@@ -12047,7 +12003,7 @@ function renderScanHistoryTable() {
                 <td style="font-family:var(--font-mono); text-align:right;">${fsVal}</td>
                 <td style="font-family:var(--font-mono); text-align:right;">${splVal}</td>
                 <td><span class="badge-pill ${badgeClass}">${badgeText}</span>${dupTag}</td>
-                <td style="font-size:11px; color:${isPass ? 'var(--text-muted)' : '#fca5a5'}; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(errText)}">${escapeHtml(errText)}</td>
+                <td style="font-size:11px; color:${isPass ? 'var(--text-muted)' : 'var(--status-fail-ink)'}; max-width:190px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(errText)}">${escapeHtml(errText)}</td>
             </tr>
         `;
     });
@@ -12055,11 +12011,18 @@ function renderScanHistoryTable() {
 }
 
 function renderScanStatsOverview() {
+    renderScanRecap();
+    if (displayedScanVerdict && displayedScanVerdict.lang !== QIT.i18n.getLang()) {
+        const { status, rawScan, record, matchInfo } = displayedScanVerdict;
+        renderVerdictCard(status, rawScan, record, matchInfo);
+    }
     const scTotal = document.getElementById('sc-total-count');
     const scPass = document.getElementById('sc-pass-count');
     const scFail = document.getElementById('sc-fail-count');
     const scYield = document.getElementById('sc-yield-rate');
     const banner = document.getElementById('scan-no-log-banner');
+    const demoTools = document.getElementById('demo-scan-tools');
+    if (demoTools) demoTools.hidden = !loadedFilesMap.size || !Array.from(loadedFilesMap.keys()).every(id => /^DEMO_ST[123]$/.test(id));
 
     // Cập nhật thống kê phiên quét trực tiếp (Live Session KPIs)
     const sesTotalEl = document.getElementById('ses-total-count');
@@ -12161,7 +12124,18 @@ function exportScanHistoryExcel() {
 /**
  * Lưu và khôi phục trạng thái Multi-Group Audit từ LocalStorage
  */
+let auditSaveTimer = null;
+let auditStorageDirty = false;
 function saveAuditStateToStorage() {
+    auditStorageDirty = true;
+    // A deadline from the FIRST unsaved scan, not a trailing debounce.
+    if (auditSaveTimer === null) auditSaveTimer = setTimeout(flushAuditStateToStorage, 750);
+}
+
+function flushAuditStateToStorage() {
+    clearTimeout(auditSaveTimer);
+    auditSaveTimer = null;
+    if (!auditStorageDirty) return;
     try {
         const serialized = {
             groups: auditState.groups,
@@ -12173,12 +12147,22 @@ function saveAuditStateToStorage() {
             scanLog: (auditState.scanLog || []).slice(0, 200)
         };
         localStorage.setItem(LS.AUDIT, JSON.stringify(serialized));
+        auditStorageDirty = false;
     } catch (e) {
         showToast(_t('Không lưu được tiến độ. Hãy xuất Excel trước khi đóng ứng dụng.'), 'error');
     }
 }
 
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushAuditStateToStorage();
+});
+if (typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', flushAuditStateToStorage);
+    window.addEventListener('beforeunload', flushAuditStateToStorage);
+}
+
 function loadAuditStateFromStorage() {
+    flushAuditStateToStorage();
     try {
         const raw = localStorage.getItem(LS.AUDIT);
         if (!raw) return false;
@@ -12884,7 +12868,13 @@ function onAuditManualSubmit() {
 /**
  * Xử lý quét mã vạch đối soát thông minh theo Group
  */
-function handleAuditScan(rawBarcode) {
+let auditWorkStart = 0;
+function handleAuditScan(rawBarcode, ready = false) {
+    if (!ready && auditState.targetList?.length >= 10000 && performance.now() - auditWorkStart > 40) {
+        auditWorkStart = performance.now();
+        return yieldToUI().then(() => handleAuditScan(rawBarcode, true));
+    }
+    if (calculationPromise) return calculationPromise.then(() => handleAuditScan(rawBarcode));
     if (!auditState.targetList || auditState.targetList.length === 0) {
         showToast(_t('⚠️ Chưa có danh sách mục tiêu. Vui lòng nạp danh sách trước.'), 'warning');
         return;
@@ -12948,7 +12938,7 @@ function handleAuditScan(rawBarcode) {
         let klippelRec = null;
         let isKlippelFail = false;
         if (loadedFilesMap.size > 0) {
-            const klMatch = findRecordByBarcode(item.rawId);
+            const klMatch = createAuditLookup()(item.rawId);
             if (klMatch && klMatch.record) {
                 klippelRec = klMatch.record;
                 isKlippelFail = !isRecordPass(klippelRec);
@@ -13038,8 +13028,8 @@ function updateAuditHeroBanner(logEntry = null) {
 
     // Kích hoạt hiệu ứng xung nhịp khi nhận mã quét
     banner.classList.remove('scan-receive-pulse');
-    if (typeof banner.offsetWidth !== 'undefined') void banner.offsetWidth;
-    banner.classList.add('scan-receive-pulse');
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => banner.classList.add('scan-receive-pulse'));
+    else banner.classList.add('scan-receive-pulse');
 
     banner.classList.remove('hero-banner-idle', 'hero-banner-pass', 'hero-banner-fail', 'hero-banner-warn');
 
@@ -13540,12 +13530,13 @@ function renderAuditTable(lookup = createAuditLookup()) {
             if (matchRec && matchRec.record) {
                 rec = matchRec.record;
                 isPass = isRecordPass(rec);
-                if (rec.metrics) {
-                    for (let mk in rec.metrics) {
+                const metrics = rec.metrics;
+                if (metrics) {
+                    for (let mk in metrics) {
                         const low = mk.toLowerCase();
-                        if (low.startsWith('re')) reVal = `${rec.metrics[mk].value.toFixed(2)} Ω`;
-                        else if (low.startsWith('fs')) fsVal = `${rec.metrics[mk].value.toFixed(1)} Hz`;
-                        else if (low.includes('level') || low.includes('spl')) splVal = `${rec.metrics[mk].value.toFixed(1)} dB`;
+                        if (low.startsWith('re')) reVal = `${metrics[mk].value.toFixed(2)} Ω`;
+                        else if (low.startsWith('fs')) fsVal = `${metrics[mk].value.toFixed(1)} Hz`;
+                        else if (low.includes('level') || low.includes('spl')) splVal = `${metrics[mk].value.toFixed(1)} dB`;
                     }
                 }
                 errs = !isPass ? activeErrors(rec.errors).map(getMappedName).join(', ') : '';
@@ -13618,11 +13609,12 @@ function renderAuditTable(lookup = createAuditLookup()) {
             </tr>
         `;
     });
-    tbody.innerHTML = html;
+    if (tbody._auditHtml !== html) { tbody.innerHTML = html; tbody._auditHtml = html; }
     const wrapper = tbody.closest?.('.table-wrapper');
     if (wrapper && wrapper.dataset.auditStart !== String(start)) {
         wrapper.dataset.auditStart = String(start);
-        wrapper.scrollTop = 0;
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { wrapper.scrollTop = 0; });
+        else wrapper.scrollTop = 0;
     }
 }
 
@@ -14157,7 +14149,8 @@ let matrixSearchKeyword = '';
 
 function switchAnalysisWorkspace(workspaceId) {
     currentAnalysisWorkspace = workspaceId;
-    renderAnalysisDashboard();
+    if (calculationPromise) return calculationPromise.then(renderAnalysisDashboard);
+    return renderAnalysisDashboard();
 }
 
 function renderAnalysisDashboard() {
@@ -14402,6 +14395,7 @@ function removeFlagZone(idx) {
 let matrixPage = 0;
 function changeMatrixPage(page) {
     matrixPage = page;
+    if (calculationPromise) return calculationPromise.then(() => changeMatrixPage(matrixPage));
     renderWorkspace2_Matrix(document.getElementById('analysis-workspace-content'));
 }
 
@@ -14409,14 +14403,16 @@ function renderWorkspace2_Matrix(container) {
     const { runs, rows } = matrixData;
     const totalUnits = rows.length;
     const totalRuns = runs.length;
-    const failUnits = rows.filter(r => r.hasFail).length;
-    const changedUnits = rows.filter(r => r.hasChanged).length;
-    const retestUnits = rows.filter(r => r.totalScans > totalRuns).length;
+    const failUnits = matrixData._summary?.fail ?? rows.filter(r => r.hasFail).length;
+    const changedUnits = matrixData._summary?.changed ?? rows.filter(r => r.hasChanged).length;
+    const retestUnits = matrixData._summary?.retest ?? rows.filter(r => r.totalScans > totalRuns).length;
 
-    const filteredRows = rows.filter(row => {
-        if (matrixSearchKeyword && !getAlphaNum(row.sn).includes(matrixSearchKeyword) && !getAlphaNum(row.rawSN).includes(matrixSearchKeyword)) {
+    const filteredRows = !matrixSearchKeyword && matrixFilterStatus === 'ALL' ? rows : rows.filter(row => {
+        if (matrixSearchKeyword && !(row._searchKey ?? getAlphaNum(row.sn)).includes(matrixSearchKeyword) &&
+            row.rawSN !== row.sn && !getAlphaNum(row.rawSN).includes(matrixSearchKeyword)) {
             return false;
         }
+        if (matrixSearchKeyword && row.rawSN === row.sn && !(row._searchKey ?? getAlphaNum(row.sn)).includes(matrixSearchKeyword)) return false;
         if (matrixFilterStatus === 'FAIL' && !row.hasFail) return false;
         if (matrixFilterStatus === 'CHANGED' && !row.hasChanged) return false;
         if (matrixFilterStatus === 'RETEST' && row.totalScans <= totalRuns) return false;
@@ -14426,7 +14422,7 @@ function renderWorkspace2_Matrix(container) {
     // Giới hạn cả số hàng và số ô khi so sánh nhiều tệp.
     const pageSize = Math.max(1, Math.min(100, Math.floor(1200 / (runs.length + 4))));
     const pager = document.createElement('div');
-    matrixPage = renderTablePager(pager, filteredRows.length, pageSize, matrixPage, 'changeMatrixPage');
+    matrixPage = renderLiveTablePager(pager, filteredRows.length, pageSize, matrixPage, 'changeMatrixPage');
     const start = matrixPage * pageSize;
     let matrixTableHtml = '';
     if (runs.length === 0 || rows.length === 0) {
@@ -14468,8 +14464,9 @@ function renderWorkspace2_Matrix(container) {
                         <td style="text-align:center; color:var(--text-muted);">${idx + 1}</td>
                         <td style="font-family:var(--font-mono); font-weight:700; color:var(--text-main);">${escapeHtml(row.rawSN || row.sn)}</td>
                 `;
+                const runResults = row.runResults;
                 runs.forEach(r => {
-                    const result = row.runResults[r.id];
+                    const result = runResults[r.id];
                     if (!result) {
                         matrixTableHtml += `<td style="text-align:center; color:var(--text-muted); font-size:12px;">—</td>`;
                     } else if (result.pass) {
@@ -14655,16 +14652,12 @@ function openShiftSettingsModal() {
 
 function setProductionTimelineInterval(interval) {
     currentProductionInterval = interval;
-    calculateProductionTimelineData();
-    const contentContainer = document.getElementById('analysis-workspace-content');
-    if (contentContainer) renderWorkspace3_Timeline(contentContainer);
+    return applyFileFiltersAndRecalculate();
 }
 
 function setProductionTimelineDefectFilter(defectKey) {
     currentProductionDefectFilter = defectKey;
-    calculateProductionTimelineData();
-    const contentContainer = document.getElementById('analysis-workspace-content');
-    if (contentContainer) renderWorkspace3_Timeline(contentContainer);
+    return applyFileFiltersAndRecalculate();
 }
 
 function filterTimelineBySpecificError(rawName) {
@@ -14894,7 +14887,8 @@ function renderWorkspace3_Timeline(container) {
  * Biểu đồ diễn biến sản xuất & chất lượng đa khung thời gian
  * BẢO ĐẢM 100%: Đường biểu diễn (Line) luôn vẽ ĐÈ LÊN TRÊN (order: 1) so với Cột (order: 2)
  */
-function renderProductionTimelineChart() {
+function changeTimelineChartPage(page) { renderProductionTimelineChart(page); }
+function renderProductionTimelineChart(page = 0) {
     const canvas = document.getElementById('production-chart-canvas');
     if (!canvas || typeof Chart === 'undefined') return;
 
@@ -14903,7 +14897,15 @@ function renderProductionTimelineChart() {
         productionTimelineChartInstance = null;
     }
 
-    const buckets = productionTimelineData.buckets || [];
+    const allBuckets = productionTimelineData.buckets || [];
+    let pager = document.getElementById('timeline-chart-pager');
+    if (!pager && allBuckets.length > 500) {
+        pager = document.createElement('div');
+        pager.id = 'timeline-chart-pager';
+        canvas.parentElement.insertAdjacentElement('beforebegin', pager);
+    }
+    page = renderLiveTablePager(pager, allBuckets.length, 500, page, 'changeTimelineChartPage');
+    const buckets = allBuckets.slice(page * 500, page * 500 + 500);
     if (buckets.length === 0) return;
 
     const labels = buckets.map(b => b.label);
@@ -15044,7 +15046,7 @@ function renderProductionTimelineChart() {
                 }
             },
             scales: {
-                x: { ticks: { color: textCol, font: { size: 11 } }, grid: { color: gridCol }, stacked: true },
+                x: { ticks: { color: textCol, font: { size: 11 }, sampleSize: 30 }, grid: { color: gridCol }, stacked: true },
                 y: { type: 'linear', position: 'left', stacked: true, ticks: { color: textCol }, grid: { color: gridCol }, title: { display: true, text: _t('Sản Lượng (PCS)'), color: textCol } },
                 y1: { 
                     type: 'linear', 
@@ -15571,20 +15573,22 @@ function renderHourlyYieldHeatmap() {
 function onMatrixFilterChange(val) {
     matrixPage = 0;
     matrixFilterStatus = val;
-    renderAnalysisDashboard();
+    if (calculationPromise) return calculationPromise.then(renderAnalysisDashboard);
+    return renderAnalysisDashboard();
 }
 
 function onMatrixSearchInput(val) {
     matrixSearchKeyword = getAlphaNum(val);
+    if (calculationPromise) return calculationPromise.then(() => onMatrixSearchInput(matrixSearchKeyword));
     changeMatrixPage(0);
     document.getElementById('matrix-search')?.focus({ preventScroll: true });
 }
 
 function onMatrixEvalModeChange(val) {
     matrixEvalMode = val;
-    calculateMatrixData();
-    renderAnalysisDashboard();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('✓ Đã chuyển sang chế độ: {0}', val === 'FIRST' ? _t('Lấy kết quả LẦN ĐẦU (FPY)') : _t('Lấy kết quả LẦN CUỐI (Final)')), 'info');
+    return result;
 }
 
 function openMatrixDetailModal(sn, runId, showAllRuns = false) {
@@ -16377,6 +16381,7 @@ function renderMetricSelectorDropdown() {
 
 function onParametricMetricChange(val) {
     currentSelectedMetric = val;
+    if (calculationPromise) return calculationPromise.then(() => onParametricMetricChange(currentSelectedMetric));
     const selectEl = document.getElementById('parametric-metric-select');
     if (selectEl && selectEl.value !== val) selectEl.value = val;
     renderSelectedMetricCpk();
@@ -16387,6 +16392,7 @@ function setParametricFilterMode(mode) {
     try {
         localStorage.setItem(LS.CFG_CUSTOM, JSON.stringify(CFG));
     } catch(e) {}
+    if (timelineData.length >= 10000) return applyFileFiltersAndRecalculate();
     calculateParametricCpkStats();
     renderSelectedMetricCpk();
     showToast(_t('✓ Đã chuyển chế độ dữ liệu Cpk: {0}', mode === 'PASS_ONLY' ? _t('Chỉ SP ĐẠT (Chuẩn SPC)') : (mode === 'TRIMMED_3SIGMA' ? _t('Lọc dị biệt 3-Sigma') : _t('Toàn bộ sản phẩm'))), 'info');
@@ -17087,19 +17093,19 @@ function toggleFileActive(fileId) {
     const f = loadedFilesMap.get(fileId);
     if (f) {
         f.active = !f.active;
-        applyFileFiltersAndRecalculate();
+        return applyFileFiltersAndRecalculate();
     }
 }
 
 function setAllFilesActive(isActive) {
     loadedFilesMap.forEach(f => f.active = isActive);
     currentActiveFileFilter = 'ALL';
-    applyFileFiltersAndRecalculate();
+    return applyFileFiltersAndRecalculate();
 }
 
 function filterSoloFile(fileId) {
     currentActiveFileFilter = (currentActiveFileFilter === fileId) ? 'ALL' : fileId;
-    applyFileFiltersAndRecalculate();
+    return applyFileFiltersAndRecalculate();
 }
 
 function removeLoadedFile(fileId) {
@@ -17114,16 +17120,23 @@ function removeLoadedFile(fileId) {
     dictLookupSeri.clear();
     dictLookupModel.clear();
     timelineData.forEach(r => {
-        if (r.cleanSN) dictLookupClean.set(r.cleanSN, r);
-        if (r.cleanSeri && r.cleanSeri !== r.cleanSN) dictLookupSeri.set(r.cleanSeri, r);
+        if (r.cleanSN) {
+            r._previousFull = dictLookupClean.get(r.cleanSN) || null;
+            dictLookupClean.set(r.cleanSN, r);
+        }
+        if (r.cleanSeri && r.cleanSeri !== r.cleanSN) {
+            r._previousSerial = dictLookupSeri.get(r.cleanSeri) || null;
+            dictLookupSeri.set(r.cleanSeri, r);
+        }
         if (r.modelName) {
             if (!dictLookupModel.has(r.modelName)) dictLookupModel.set(r.modelName, []);
             dictLookupModel.get(r.modelName).push(r);
         }
     });
 
-    applyFileFiltersAndRecalculate();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('🗑️ Đã gỡ tệp [{0}]', f.fileName), 'info');
+    return result;
 }
 
 
@@ -17555,16 +17568,18 @@ function updateCfgNum(key, val) {
     if (!isNaN(n)) {
         CFG[key] = n;
         saveCustomConfig();
-        applyFileFiltersAndRecalculate();
+        const result = applyFileFiltersAndRecalculate();
         showToast(_t('✓ Đã cập nhật {0}: {1}', key, n), 'success');
+        return result;
     }
 }
 
 function updateCfgBool(key, val) {
     CFG[key] = !!val;
     saveCustomConfig();
-    applyFileFiltersAndRecalculate();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('✓ Đã {0} {1}', val ? _t('bật') : _t('tắt'), key), 'info');
+    return result;
 }
 
 function updateCfgStr(key, val) {
@@ -17620,8 +17635,9 @@ function saveErrorAlias(rawErr, aliasVal) {
     try {
         localStorage.setItem(LS.ALIASES, JSON.stringify(errorAliases));
     } catch(e) {}
-    applyFileFiltersAndRecalculate();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('✓ Đã lưu tên gọi: {0}', getMappedName(rawErr)), 'success');
+    return result;
 }
 
 function toggleHideError(rawErr, isHidden) {
@@ -17634,8 +17650,9 @@ function toggleHideError(rawErr, isHidden) {
     try {
         localStorage.setItem(LS.HIDDEN, JSON.stringify(hiddenErrors));
     } catch(e) {}
-    applyFileFiltersAndRecalculate();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('✓ Đã {0} lỗi: {1}', isHidden ? _t('ẩn') : _t('hiện'), rawErr), 'info');
+    return result;
 }
 
 function resetAllAliases() {
@@ -17664,8 +17681,9 @@ function updateGapThreshold(val) {
         currentGapThreshold = num;
         CFG.GAP_THRESHOLD_MIN = num;
         saveCustomConfig();
-        applyFileFiltersAndRecalculate();
+        const result = applyFileFiltersAndRecalculate();
         showToast(_t('✓ Đã cập nhật chu kỳ: {0} phút', num), 'success');
+        return result;
     }
 }
 
@@ -17674,8 +17692,9 @@ function toggleComboMode(enabled) {
     try {
         localStorage.setItem(LS.COMBO, JSON.stringify(comboErrorMode));
     } catch(e) {}
-    applyFileFiltersAndRecalculate();
+    const result = applyFileFiltersAndRecalculate();
     showToast(_t('✓ Đã {0} chế độ gộp Combo lỗi', enabled ? _t('bật') : _t('tắt')), 'info');
+    return result;
 }
 
 function exportAliasesJSON() {
@@ -17788,10 +17807,7 @@ function updateShiftHours(key, val) {
     if (!isNaN(num) && num >= 0 && num <= 23) {
         CFG[key] = num;
         saveCustomConfig();
-        calculateShiftData();
-        if (currentTab === 'analysis' && currentAnalysisWorkspace === 'timeline') {
-            renderAnalysisDashboard();
-        }
+        return applyFileFiltersAndRecalculate();
     }
 }
 
@@ -17816,11 +17832,8 @@ function onShiftModeChange(mode) {
         CFG.SHIFT_3_END = 6;
     }
     saveCustomConfig();
-    calculateShiftData();
     renderSettingsModalContent();
-    if (currentTab === 'analysis' && currentAnalysisWorkspace === 'timeline') {
-        renderAnalysisDashboard();
-    }
+    return applyFileFiltersAndRecalculate();
 }
 
 
@@ -17938,6 +17951,8 @@ function onScanInputEvent(e, inputEl, submitCallback) {
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     QIT.i18n.applyTranslations();
+    const audioButton = document.getElementById('audio-toggle-btn');
+    if (audioButton) audioButton.setAttribute('aria-pressed', String(audioMuted));
     initTactileAcousticRipple();
 
     // 1. Đăng ký sự kiện Kéo & Thả tệp và Thư mục tại Drop Zone
@@ -18009,6 +18024,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Global Keystroke Router & Focus Guard (Chống cướp focus và bắt phím thông minh)
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+            cancelLogImport();
             closeSettingsModal();
             closeDrilldownModal();
             closeRobotLifetimeModal();
@@ -18026,6 +18042,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Space activates a focused button/disclosure; barcode characters still route to the gun input.
+        if (e.key === ' ' && document.activeElement && document.activeElement.closest('button, summary')) return;
         if (isUserInteractingWithUI()) return;
         if (e.ctrlKey || e.altKey || e.metaKey) return;
 
@@ -18055,6 +18073,7 @@ document.addEventListener('DOMContentLoaded', () => {
  * Tiện ích nhường CPU cho giao diện trình duyệt (Tránh đơ khi duyệt triệu file)
  */
 function yieldToUI() {
+    if (typeof scheduler !== 'undefined' && scheduler.yield) return scheduler.yield();
     return new Promise(resolve => setTimeout(resolve, 0));
 }
 

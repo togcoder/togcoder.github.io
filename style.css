@@ -8,4 +8,5 @@
 @media(max-width:1000px){.slide-pair{grid-template-columns:1fr;gap:30px}.pptx .plot>svg{height:100%}}
 @media(max-width:600px){.plot svg .mobile-label{display:block}.plot svg .scale-label{font-size:42px}.plot svg .desktop-label{display:none}.vortex .evidence{max-width:190px}.spectra .evidence img{aspect-ratio:420/65}.vortex .evidence img{aspect-ratio:95/120}.slide-pair a{overflow-x:auto;overscroll-behavior-x:contain}.slide-pair img{width:650px;max-width:none}.pan-hint{display:block;margin-top:8px}.pptx .plot>svg{z-index:0}}
 .slide-pair>figure{min-width:0}.slide-pair a{max-width:100%}
+.slide-pan-note{font-size:15px;margin:0;padding:12px 25px 10px 10px;position:relative;z-index:1}.vortex .evidence figcaption{min-width:260px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -46,7 +46,8 @@ function motion() {
     if (active) {
       path.setAttribute('pathLength', '1');
       path.style.strokeDasharray = 1;
-      path.style.strokeDashoffset = 0;
+      path.style.strokeDashoffset = 1;
+      path.style.opacity = 0;
       // Normalised dashes need scaling strokes; preserve a 3px visual weight.
       path.style.vectorEffect = 'none';
       const matrix = path.getScreenCTM();

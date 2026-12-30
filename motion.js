@@ -1,8 +1,51 @@
-// Content is finished in HTML. Only the physical spacing changes with scrolling.
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-const stages=[...document.querySelectorAll('[data-assemble]')];
-const visible=new Set();let queued=false;
-function update(){queued=false;for(const el of visible){const r=el.getBoundingClientRect();const p=reduceMotion.matches?1:Math.max(0,Math.min(1,(innerHeight*.8-r.top)/(innerHeight*.65)));el.style.setProperty('--apart',el.classList.contains('spectrum-art')?.7:el.classList.contains('slide-explosion')?Math.max(.3,1-p):1-p);}}
-function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
-const observer=new IntersectionObserver(entries=>{for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);queue();},{rootMargin:'100px'});stages.forEach(el=>observer.observe(el));
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});reduceMotion.addEventListener('change',queue);
+// Leave the complete, static compositions in place when motion is disabled.
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const stages = document.querySelectorAll('[data-assemble]');
+const visible = new Set();
+const clamp = n => Math.max(0, Math.min(1, n));
+let queued = false;
+
+function update() {
+  queued = false;
+  for (const el of visible) {
+    const {top} = el.getBoundingClientRect();
+    const progress = clamp((innerHeight * .9 - top) / (innerHeight * .85));
+    let apart = 1 - progress;
+    if (el.classList.contains('spectrum-art')) apart = .7;
+    if (el.classList.contains('slide-explosion')) apart = Math.max(.3, apart);
+    if (el.classList.contains('file-art')) {
+      // Open the joint, hold at the checkpoint, then finish the interrupted segment.
+      const reconnect = clamp((progress - .55) / .38);
+      const lost = clamp(progress / .28) - reconnect;
+      el.style.setProperty('--lost', lost);
+      el.style.setProperty('--flow', 1 - lost * .82);
+      el.querySelector('strong').textContent = progress < .2 ? 'Downloading in parallel.' :
+        progress < .38 ? 'Connection lost.' : progress < .55 ? 'Waiting for the network.' :
+        progress < .93 ? 'Resuming from the saved byte.' : 'Download complete.';
+    }
+    el.style.setProperty('--apart', apart);
+  }
+}
+
+function queue() {
+  if (!queued && visible.size && !reduceMotion.matches) {
+    queued = true;
+    requestAnimationFrame(update);
+  }
+}
+
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  queue();
+});
+stages.forEach(el => observer.observe(el));
+addEventListener('scroll', queue, {passive:true});
+addEventListener('resize', queue);
+reduceMotion.addEventListener('change', () => {
+  for (const el of stages) el.removeAttribute('style');
+  document.querySelector('.file-art strong').textContent = 'Resume from the saved byte.';
+  queue();
+});

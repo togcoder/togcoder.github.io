@@ -78,4 +78,3 @@ addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', motion, { passive: true });
 reducedMotion.addEventListener('change', motion);
 motion();
-document.fonts.ready.then(motion);

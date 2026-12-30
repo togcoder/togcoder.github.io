@@ -30,10 +30,28 @@
     <div class="hero-bottom"><div class="actions"><a class="button" href="#qit">See the work</a><a class="button secondary" href="demo/qit-scanner.html?lang=en">Try a live demo</a></div><p>I work beside a loudspeaker production line. I build software that finds out why a unit failed, and I lead AI agents that build with me.</p></div>
   </section>
   <article class="project qit" id="qit" aria-labelledby="qit-title">
-    <div class="section-copy"><h2 id="qit-title">QIT Scanner</h2><p>Scan a barcode. Know whether the unit passed, what failed, and by how much. Klippel QC logs in. Clear decisions out. One offline HTML file.</p><div class="actions"><a class="button" href="demo/qit-scanner.html?lang=en">Open live demo</a><a class="repo" href="https://github.com/togcoder/qit-scanner-v2">Repository</a></div><p class="hint">In the demo, choose “Try demo data”.</p></div>
-    <figure class="qit-art" data-assemble><div class="qit-screen"><img class="qit-layer qit-chrome" src="assets/qit-scan-chrome.webp" width="1600" height="77" alt="" loading="lazy"><img class="qit-layer qit-plot" src="assets/qit-scan-measurement.webp" width="1030" height="656" alt="Measurement plot: resistance is above its upper limit." loading="lazy"><img class="qit-layer qit-units" src="assets/qit-scan-units.webp" width="1600" height="164" alt="The strip of scanned units, with failed units marked red." loading="lazy"><img class="qit-layer qit-verdict" src="assets/qit-scan-verdict.webp" width="570" height="656" alt="Fail. Resistance is 0.522 ohms over the limit." loading="lazy"></div><figcaption>The verdict, the evidence, the whole run. Separate layers of the same decision. Screens from the version being built.</figcaption></figure>
-    <div class="metrics"><div><strong>600,000</strong><span>generated measurements loaded</span></div><div><strong>35 ms</strong><span>from scan to verdict</span></div></div>
-    <figure class="qit-analysis"><img src="assets/qit-analysis.webp" width="1400" height="786" alt="QIT analysis screen with first-pass yield, failures by hour, defect Pareto and capability distributions." loading="lazy"><figcaption><strong>Find the pattern<br>behind the failure.</strong>Move from one unit to the defect Pareto and Cpk. Measured in one browser tab on an ordinary laptop.</figcaption></figure>
+    <h2 id="qit-title">QIT Scanner</h2>
+    <div class="section-copy">
+      <p>Scan a barcode to see which test failed and by how much. Open Klippel QC logs right on the factory floor, even offline.</p>
+      <div class="actions"><a class="button" href="demo/qit-scanner.html?lang=en">Open live demo</a><a class="repo" href="https://github.com/togcoder/qit-scanner-v2">Repository</a></div>
+      <p class="hint">Choose “Try demo data” and scan <b>WFR261016C2018</b></p>
+    </div>
+    <figure class="qit-art" data-assemble>
+      <div class="qit-screen">
+        <img class="qit-chrome" src="assets/qit-scan-chrome.webp" width="2880" height="136" alt="" loading="lazy">
+        <img class="qit-verdict" src="assets/qit-scan-verdict.webp" width="1123" height="1340" alt="WFR261016C2018 failed. Resistance is 0.522 ohms over the limit." loading="lazy">
+        <img class="qit-plot" src="assets/qit-scan-measurement.webp" width="1757" height="1340" alt="Resistance of 18.822 ohms stands above the other 39 units. Five other measurements are in range." loading="lazy">
+        <img class="qit-units" src="assets/qit-scan-units.webp" width="2880" height="165" alt="The run of 160 units with 14 failures marked in red." loading="lazy">
+      </div>
+    </figure>
+    <div class="metrics">
+      <div><strong>600,000</strong>generated measurements loaded in one tab</div>
+      <div><strong>35 ms</strong>from scan to verdict on an ordinary laptop</div>
+    </div>
+    <figure class="qit-analysis">
+      <img src="assets/qit-analysis.webp" width="2880" height="1800" alt="Analysis overview: 91.3% passed on the first try. Impedance was the most common failure." loading="lazy">
+      <figcaption><strong>Where does the line go wrong?</strong>See when failures cluster, rank defects in a Pareto chart and check how close each test runs to its limits with Cpk.</figcaption>
+    </figure>
   </article>
   <article class="project spectra" id="spectra" aria-labelledby="spectra-title">
     <div class="spectra-top"><p class="spectra-premise">A convincing fit<br>is not the whole answer.</p><div class="section-copy"><h2 id="spectra-title">Spectra-Axiom</h2><p>Find materials and contaminants in an FTIR spectrum, using physics instead of a commercial library. See what fits. See what it cannot explain.</p><div class="actions"><a class="button" href="demo/spectra-axiom.html">Open live demo</a><a class="repo" href="https://github.com/togcoder/spectra-axiom">Repository</a></div></div></div>

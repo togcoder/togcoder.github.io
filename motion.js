@@ -11,17 +11,19 @@ function update() {
     const {top} = el.getBoundingClientRect();
     const progress = clamp((innerHeight * .9 - top) / (innerHeight * .85));
     let apart = 1 - progress;
-    if (el.classList.contains('spectrum-art')) apart = .7;
-    if (el.classList.contains('slide-explosion')) apart = Math.max(.3, apart);
+    if (el.classList.contains('spectrum-art')) apart = .6 + apart*.4;
+    if (el.classList.contains('slide-explosion')) apart = .32 + apart*.34;
     if (el.classList.contains('file-art')) {
       // Open the joint, hold at the checkpoint, then finish the interrupted segment.
       const reconnect = clamp((progress - .55) / .38);
       const lost = clamp(progress / .28) - reconnect;
       el.style.setProperty('--lost', lost);
       el.style.setProperty('--flow', 1 - lost * .82);
-      el.querySelector('strong').textContent = progress < .2 ? 'Downloading in parallel.' :
+      const label = el.querySelector('strong');
+      const state = progress < .2 ? 'Downloading in parallel.' :
         progress < .38 ? 'Connection lost.' : progress < .55 ? 'Waiting for the network.' :
         progress < .93 ? 'Resuming from the saved byte.' : 'Download complete.';
+      if (label.textContent !== state) label.textContent = state;
     }
     el.style.setProperty('--apart', apart);
   }

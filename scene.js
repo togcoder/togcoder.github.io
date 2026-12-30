@@ -50,6 +50,7 @@ function pose(box,now) {
     camera.position.set(0,0,55+spread*9);
   } else {
     const progress = clamp(-box.top/(box.height*.97));
+    active.parentElement.style.setProperty('--shade',clamp(progress*4));
     for (const k in parts) parts[k].position.y = positions[k]*(1+progress*.48);
     rig.rotation.set((mobile?.73:.62)+pointer.y*.025+idle,0,(mobile?-.54:-1.17)+pointer.x*.025);
     group.rotation.set(0,.35,0);
@@ -114,6 +115,10 @@ addEventListener('pointermove',e=>{
 },{passive:true});
 document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule(3));
 reduce.addEventListener('change',()=>{
-  if (reduce.matches) { stop(); renderer?.domElement.classList.remove('ready'); }
+  if (reduce.matches) {
+    stop();
+    renderer?.domElement.classList.remove('ready');
+    slots[0].parentElement.style.removeProperty('--shade');
+  }
   else schedule(3);
 });

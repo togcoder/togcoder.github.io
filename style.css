@@ -9,4 +9,24 @@
 @media(max-width:600px){.plot svg .mobile-label{display:block}.plot svg .scale-label{font-size:42px}.plot svg .desktop-label{display:none}.vortex .evidence{max-width:190px}.spectra .evidence img{aspect-ratio:420/65}.vortex .evidence img{aspect-ratio:95/120}.slide-pair a{overflow-x:auto;overscroll-behavior-x:contain}.slide-pair img{width:650px;max-width:none}.pan-hint{display:block;margin-top:8px}.pptx .plot>svg{z-index:0}}
 .slide-pair>figure{min-width:0}.slide-pair a{max-width:100%}
 .slide-pan-note{font-size:15px;margin:0;padding:12px 25px 10px 10px;position:relative;z-index:1}.vortex .evidence figcaption{min-width:260px}
+/* Uniform plot geometry; the phone has its own taller arrangement. */
+.phone-figure{display:none}.plot>svg.wide-figure{aspect-ratio:1200/430;height:auto}
+svg [data-trace]{stroke-linecap:butt}.tail-thread{top:0;height:100%}
+.figure-notes{padding-bottom:0}.project .field-bridge{height:80px}
+.evidence-zone{padding-top:24px;padding-bottom:0}
+.qit .evidence,.spectra .evidence,.vortex .evidence{max-width:none;display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);align-items:center;gap:28px}
+.qit .evidence{display:block}.qit .evidence figcaption{margin-top:14px}
+.evidence figcaption{margin-top:0;min-width:0!important}
+.slide-pair{padding-bottom:0}.pptx .plot>svg.slide-trace{position:static;inset:auto;height:60px;aspect-ratio:auto}
+.pptx .plot>figcaption{padding-top:0}.slide-pair .entry-thread{width:24px;z-index:-1}
+@media(max-width:1000px){.spectra .evidence,.vortex .evidence{grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:20px}}
+@media(max-width:600px){
+ .plot>svg.wide-figure{display:none}.plot>svg.phone-figure{display:block;aspect-ratio:auto;height:auto}
+ .plot svg text,.plot svg .mean-label,.plot svg .scale-label{font-size:16px}.plot svg .big-label{font-size:38px}
+ .qit .evidence,.spectra .evidence,.vortex .evidence{display:block;max-width:none}
+ .evidence figcaption{margin-top:12px}.evidence-zone{padding-top:20px}
+ .vortex .evidence img{aspect-ratio:auto}.spectra .evidence img{aspect-ratio:auto}
+ .project .field-bridge{height:55px}.slide-pair a{overflow:visible}.slide-pair img{width:100%;max-width:100%}
+ .pptx .plot>svg.slide-trace{height:45px}.pan-hint{display:none}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

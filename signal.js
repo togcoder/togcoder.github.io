@@ -1,6 +1,7 @@
 // The complete trace is static HTML. Scrolling only controls its ink, never content.
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const paths = [...document.querySelectorAll('[data-trace]')];
+const lengths = new WeakMap();
 let visible = new Set();
 let pending = false;
 let active = false;
@@ -10,12 +11,13 @@ function draw() {
   const height = innerHeight;
   let front = false;
   for (const path of paths) {
+    if (!lengths.has(path)) continue;
     const bounds = path.ownerSVGElement.getBoundingClientRect();
     const progress = Math.max(0, Math.min(1, (height * .88 - bounds.top) / Math.max(1, bounds.height * .82)));
     // A single drawing front: later short segments cannot start ahead of the figure.
     if (visible.has(path)) {
       const ink = front ? 0 : progress;
-      path.style.strokeDashoffset = 1 - ink;
+      path.style.strokeDashoffset = lengths.get(path) * (1 - ink);
       path.style.opacity = ink ? 1 : 0;
     }
     if (progress < 1) front = true;
@@ -44,21 +46,26 @@ function motion() {
   visible.clear();
   for (const path of paths) {
     if (active) {
-      path.setAttribute('pathLength', '1');
-      path.style.strokeDasharray = 1;
-      path.style.strokeDashoffset = 1;
-      path.style.opacity = 0;
-      // Normalised dashes need scaling strokes; preserve a 3px visual weight.
-      path.style.vectorEffect = 'none';
+      // Non-scaling strokes also use screen-space dash lengths. Sample only on
+      // resize, so even stretched connector SVGs retain an exact 3px weight.
+      if (!path.checkVisibility()) { lengths.delete(path); continue; }
       const matrix = path.getScreenCTM();
-      path.style.strokeWidth = 3 / Math.sqrt(Math.abs(matrix.a * matrix.d - matrix.b * matrix.c));
+      const total = path.getTotalLength();
+      let length = 0;
+      let previous = path.getPointAtLength(0).matrixTransform(matrix);
+      for (let i = 1; i <= 600; i++) {
+        const point = path.getPointAtLength(total * i / 600).matrixTransform(matrix);
+        length += Math.hypot(point.x - previous.x, point.y - previous.y);
+        previous = point;
+      }
+      lengths.set(path, length);
+      path.style.strokeDasharray = length;
+      path.style.strokeDashoffset = length;
+      path.style.opacity = 0;
     } else {
-      path.removeAttribute('pathLength');
       path.style.removeProperty('stroke-dasharray');
       path.style.removeProperty('stroke-dashoffset');
       path.style.removeProperty('opacity');
-      path.style.removeProperty('vector-effect');
-      path.style.removeProperty('stroke-width');
     }
   }
   if (active) document.querySelectorAll('svg:has([data-trace])').forEach(svg => observer.observe(svg));

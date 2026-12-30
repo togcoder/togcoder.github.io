@@ -19,13 +19,14 @@ svg [data-trace]{stroke-linecap:butt}.tail-thread{top:0;height:100%}
 .evidence figcaption{margin-top:0;min-width:0!important}
 .slide-pair{padding-bottom:0}.pptx .plot>svg.slide-trace{position:static;inset:auto;height:60px;aspect-ratio:auto}
 .pptx .plot>figcaption{padding-top:0}.slide-pair .entry-thread{width:24px;z-index:-1}
-@media(max-width:1000px){.spectra .evidence,.vortex .evidence{grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:20px}}
+@media(max-width:1000px){.spectra .evidence,.vortex .evidence{grid-template-columns:minmax(0,2fr) minmax(180px,1fr);gap:20px}.plot svg .scale-label{font-size:26px}}
 @media(max-width:600px){
  .plot>svg.wide-figure{display:none}.plot>svg.phone-figure{display:block;aspect-ratio:auto;height:auto}
  .plot svg text,.plot svg .mean-label,.plot svg .scale-label{font-size:16px}.plot svg .big-label{font-size:38px}
  .qit .evidence,.spectra .evidence,.vortex .evidence{display:block;max-width:none}
  .evidence figcaption{margin-top:12px}.evidence-zone{padding-top:20px}
  .vortex .evidence img{aspect-ratio:auto}.spectra .evidence img{aspect-ratio:auto}
+ .vortex .evidence{display:none}
  .project .field-bridge{height:55px}.slide-pair a{overflow:visible}.slide-pair img{width:100%;max-width:100%}
  .pptx .plot>svg.slide-trace{height:45px}.pan-hint{display:none}
 }

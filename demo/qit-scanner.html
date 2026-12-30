@@ -7827,7 +7827,9 @@ QIT.i18n = (function() {
     let currentLang = 'vi';
     try {
         if (typeof LS !== 'undefined' && LS.LANG && typeof localStorage !== 'undefined') {
-            currentLang = localStorage.getItem(LS.LANG) || 'vi';
+            // A link can open the app in a language (?lang=en); the user's own saved choice wins.
+            const asked = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : '';
+            currentLang = localStorage.getItem(LS.LANG) || (typeof I18N_DICT !== 'undefined' && Object.hasOwn(I18N_DICT, asked) ? asked : 'vi');
         }
     } catch(e) {}
 

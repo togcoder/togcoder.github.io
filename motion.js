@@ -10,11 +10,13 @@ function update() {
   queued = false;
   for (const el of visible) {
     const {top} = el.getBoundingClientRect();
-    const progress = clamp((innerHeight * .9 - top) / (innerHeight * .85));
+    const isFile = el.classList.contains('file-art');
+    const progress = isFile ? clamp((innerHeight * .74 - top) / (innerHeight * .95)) :
+      clamp((innerHeight * .9 - top) / (innerHeight * .85));
     let apart = 1 - progress;
     if (el.classList.contains('spectrum-art')) apart = .6 + apart*.4;
     if (el.classList.contains('slide-explosion')) apart = .32 + apart*.34;
-    if (el.classList.contains('file-art')) {
+    if (isFile) {
       // Open the joint, hold at the checkpoint, then finish the interrupted segment.
       const reconnect = clamp((progress - .55) / .38);
       const lost = clamp(progress / .28) - reconnect;

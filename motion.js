@@ -1,6 +1,7 @@
 // Leave the complete, static compositions in place when motion is disabled.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const stages = document.querySelectorAll('[data-assemble]');
+const label = document.querySelector('.file-state strong');
 const visible = new Set();
 const clamp = n => Math.max(0, Math.min(1, n));
 let queued = false;
@@ -19,7 +20,6 @@ function update() {
       const lost = clamp(progress / .28) - reconnect;
       el.style.setProperty('--lost', lost);
       el.style.setProperty('--flow', 1 - lost * .82);
-      const label = el.querySelector('strong');
       const state = progress < .2 ? 'Downloading in parallel.' :
         progress < .38 ? 'Connection lost.' : progress < .55 ? 'Waiting for the network.' :
         progress < .93 ? 'Resuming from the saved byte.' : 'Download complete.';
@@ -48,6 +48,6 @@ addEventListener('scroll', queue, {passive:true});
 addEventListener('resize', queue);
 reduceMotion.addEventListener('change', () => {
   for (const el of stages) el.removeAttribute('style');
-  document.querySelector('.file-art strong').textContent = 'Resume from the saved byte.';
+  label.textContent = 'Resume from the saved byte.';
   queue();
 });

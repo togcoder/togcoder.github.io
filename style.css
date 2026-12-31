@@ -30,7 +30,7 @@ h2{font-size:clamp(52px,6.4vw,92px)}
 .hero h1 span{display:block}
 .hero-bottom{position:absolute;z-index:2;bottom:54px;left:4.5%;right:4.5%;display:flex;justify-content:space-between;align-items:end;gap:40px}
 .hero-bottom p{max-width:362px;font-size:18px;color:#cfcac1;text-shadow:0 1px 4px #050506}
-.hero-bottom::before{content:"";position:absolute;inset:-60px -6vw -55px;z-index:-1;background:linear-gradient(transparent,#050506ed 58px);opacity:var(--shade,0);pointer-events:none}
+.hero-bottom::before{content:"";position:absolute;inset:-60px -6vw -55px;z-index:-1;background:linear-gradient(transparent,#050506ed 58px,#050506 calc(100% - 24px));opacity:var(--shade,0);pointer-events:none}
 .actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}
 .hero .actions{margin:0;gap:14px}
 .button{display:inline-flex;min-height:52px;align-items:center;justify-content:center;padding:13px 24px;border-radius:99px;background:var(--ink);color:#101011;font-size:17px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
@@ -126,13 +126,13 @@ img{height:auto}
 .spectrum-art i{width:22px;height:2px;background:var(--ink)}
 .spectrum-art .fit-key{background:#e9a275}
 .spectrum-art .residual-key{background:#ff7650}
-.spectrum-bottom{display:flex;gap:80px;justify-content:space-between;align-items:center;margin-top:45px}
+.spectrum-bottom{display:flex;gap:80px;justify-content:space-between;align-items:end;margin-top:45px}
 .unexplained strong{display:block;font-size:80px;font-weight:600;letter-spacing:-.05em;line-height:1;color:#ff9876}
 .unexplained strong span{font-size:24px;letter-spacing:-.02em}
 .unexplained p{margin-top:20px}
 .spectrum-evidence{max-width:590px;width:52%}
-.spectrum-evidence img{width:100%;box-shadow:0 28px 70px #000}
-.spectrum-evidence figcaption{margin-top:18px}
+.spectrum-evidence strong{display:block;font-size:clamp(38px,4.6vw,66px);font-weight:600;letter-spacing:-.045em;line-height:1.21}
+.spectrum-evidence p{margin-top:20px}
 
 .pptx{padding-top:125px;padding-bottom:120px}
 .pptx-heading{display:flex;justify-content:space-between;gap:60px;align-items:end}
